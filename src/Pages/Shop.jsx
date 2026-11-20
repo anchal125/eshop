@@ -7,20 +7,9 @@ import { useTextAnimation } from "../hooks/useTextAnimation";
 
 export const Shop = ({ input }) => {
   const { products, loading, error } = useGetProducts();
-  const [showLoader, setShowLoader] = useState(true);
   const navigate = useNavigate();
 
-  useTextAnimation(!showLoader);
-
-  // to show loader created delay
-  useEffect(() => {
-    if (!loading) {
-      const timer = setTimeout(() => {
-        setShowLoader(false);
-      }, 2500);
-      return () => clearTimeout(timer);
-    }
-  }, [loading]);
+  useTextAnimation(!loading);
 
   const filteredProducts = input.trim()
     ? products.filter((item) =>
@@ -40,7 +29,7 @@ export const Shop = ({ input }) => {
 
   return (
     <div className={styles.products}>
-      {showLoader ? (
+      {loading ? (
         <Loader />
       ) : (
         <>

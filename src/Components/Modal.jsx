@@ -10,14 +10,10 @@ import { useEffect, useRef } from "react";
 export const Modal = ({
   children = "",
   className = "",
-  setModalOpen,
+  closeModal,
   labelledBy,
 }) => {
   const modalRef = useRef(null);
-
-  const closeModal = () => {
-    setModalOpen(null);
-  };
 
   useOutsideClick(modalRef, closeModal);
 
@@ -60,7 +56,6 @@ export const Modal = ({
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       restoreOutsideAccess();
-
       previouslyFocused?.focus();
     };
   }, []);

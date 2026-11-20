@@ -13,8 +13,10 @@ import { CategorySection } from "./CategorySection";
 import { InfoSection } from "./InfoSection";
 import { Products } from "./Products";
 import { CartProduct } from "./CartProduct";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 export {
+  ErrorBoundary,
   CustomCursor,
   Loader,
   ShippingForm,

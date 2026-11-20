@@ -4,6 +4,7 @@ import { ShippingFormTemplate } from "./constants";
 import { useContext, useState } from "react";
 import { useSelector } from "react-redux";
 import { Suspense, lazy } from "react";
+import { Error } from "./Pages/Error";
 import {
   Loader,
   Modal,
@@ -11,6 +12,7 @@ import {
   ShippingForm,
   Header,
   CustomCursor,
+  ErrorBoundary,
 } from "./Components";
 import { ModalContext } from "./Context/ModalContext";
 import { deriveAddress } from "./utils/helpers";
@@ -41,26 +43,29 @@ const About = lazy(() =>
 const Product = lazy(() =>
   import("./Pages/Product").then((module) => ({ default: module.Product })),
 );
-const Error = lazy(() =>
-  import("./Pages/Error").then((module) => ({ default: module.Error })),
-);
 const NotFound = lazy(() =>
   import("./Pages/NotFound").then((module) => ({ default: module.NotFound })),
 );
 
+function getStoredValue(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function App() {
-  const [theme, setTheme] = useState(
-    JSON.parse(localStorage.getItem("theme")) || "light",
-  );
-  const [shippingFormData, setShippingFormData] = useState(
-    JSON.parse(localStorage.getItem("shippingFormData")) ||
-      ShippingFormTemplate,
+  const [theme, setTheme] = useState(() => getStoredValue("theme", "light"));
+  const [shippingFormData, setShippingFormData] = useState(() =>
+    getStoredValue("shippingFormData", ShippingFormTemplate),
   );
   const [input, setInput] = useState("");
   const cart = useSelector((state) => state.cart);
   const shippingAddress = deriveAddress(shippingFormData);
   const [name, setName] = useState("");
-  const { modalOpen, setModalOpen } = useContext(ModalContext);
+  const { modalOpen, closeModal } = useContext(ModalContext);
 
   useLocalStorageSync("cart", cart);
   useLocalStorageSync("shippingFormData", shippingFormData);
@@ -75,7 +80,7 @@ function App() {
           labelledBy={
             modalOpen === "login" ? "login-modal-title" : "shipping-modal-title"
           }
-          setModalOpen={setModalOpen}
+          closeModal={closeModal}
           className={`${modalOpen}Modal`}
         >
           {modalOpen === "shipping" && (
@@ -97,35 +102,37 @@ function App() {
         setTheme={setTheme}
       />
       <main>
-        <Suspense fallback={<Loader />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop input={input} />} />
-            <Route
-              path="/cart"
-              element={<Cart cart={cart} shippingAddress={shippingAddress} />}
-            />
-            <Route path="/wishList" element={<WishList />} />
-            <Route
-              path="/checkout"
-              element={
-                <Checkout
-                  shippingFormData={shippingFormData}
-                  shippingAddress={shippingAddress}
-                  cart={cart}
-                />
-              }
-            />
-            <Route
-              path="/order"
-              element={<OrderSummary shippingAddress={shippingAddress} />}
-            />
-            <Route path="/about" element={<About />} />
-            <Route path="/product/:name/:id" element={<Product />} />
-            <Route path="/error" element={<Error />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<Loader />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/shop" element={<Shop input={input} />} />
+              <Route
+                path="/cart"
+                element={<Cart cart={cart} shippingAddress={shippingAddress} />}
+              />
+              <Route path="/wishList" element={<WishList />} />
+              <Route
+                path="/checkout"
+                element={
+                  <Checkout
+                    shippingFormData={shippingFormData}
+                    shippingAddress={shippingAddress}
+                    cart={cart}
+                  />
+                }
+              />
+              <Route
+                path="/order"
+                element={<OrderSummary shippingAddress={shippingAddress} />}
+              />
+              <Route path="/about" element={<About />} />
+              <Route path="/product/:name/:id" element={<Product />} />
+              <Route path="/error" element={<Error />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </main>
     </div>
   );

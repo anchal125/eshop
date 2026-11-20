@@ -1,15 +1,29 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const defaultState = {
+  products: [],
+  totalPrice: 0,
+  totalQuantity: 0,
+  totalItems: 0,
+};
+
 const getInitialState = () => {
-  const savedCart = localStorage.getItem("cart");
-  return savedCart
-    ? JSON.parse(savedCart)
-    : {
-        products: [],
-        totalPrice: 0,
-        totalQuantity: 0,
-        totalItems: 0,
-      };
+  try {
+    const savedCart = localStorage.getItem("cart");
+    if (!savedCart) return defaultState;
+
+    const parsed = JSON.parse(savedCart);
+    const products =parsed.products
+
+    return {
+      products,
+      totalPrice: Number(parsed?.totalPrice) || 0,
+      totalQuantity: Number(parsed?.totalQuantity) || 0,
+      totalItems: Number(parsed?.totalItems) || products.length,
+    };
+  } catch {
+    return defaultState;
+  }
 };
 
 const initialState = getInitialState();

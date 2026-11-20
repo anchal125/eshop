@@ -1,6 +1,6 @@
 export const outsideBlockAccess = () => {
   [...document.body.children].forEach((el) => {
-    if (el.id != "modal") {
+    if (el.id !== "modal") {
       el.setAttribute("aria-hidden", true);
       el.setAttribute("inert", true);
     }

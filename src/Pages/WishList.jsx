@@ -15,6 +15,7 @@ export const WishList = () => {
   const dispatch = useDispatch();
 
   let wishList = useSelector((state) => state.wishList);
+  useLocalStorageSync("wishList", wishList);
   let { products, totalItems } = wishList;
 
   useGSAP(
@@ -34,8 +35,6 @@ export const WishList = () => {
     },
     { scope: containerRef },
   );
-
-  useLocalStorageSync("wishList", wishList);
 
   if (totalItems == 0) {
     return (

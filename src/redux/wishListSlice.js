@@ -1,13 +1,25 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+const defaultState = {
+  products: [],
+  totalItems: 0,
+};
+
 const getInitialState = () => {
-  const savedList = localStorage.getItem("wishList");
-  return savedList
-    ? JSON.parse(savedList)
-    : {
-        products: [],
-        totalItems: 0,
-      };
+  try {
+    const savedList = localStorage.getItem("wishList");
+    if (!savedList) return defaultState;
+
+    const parsed = JSON.parse(savedList);
+    const products = parsed.products
+
+    return {
+      products,
+      totalItems: products.length,
+    };
+  } catch {
+    return defaultState;
+  }
 };
 
 const initialState = getInitialState();

@@ -14,6 +14,7 @@ export const CheckoutInfo = ({
   return (
     <>
       <button
+        type="button"
         onClick={() => {
           setModalOpen("shipping");
         }}

@@ -9,42 +9,42 @@ export const Checkout = ({ shippingFormData, shippingAddress, cart }) => {
   const { products, totalPrice: cartPrice } = cart;
   const [paymentMethod, setPaymentMethod] = useState(null);
   const navigate = useNavigate();
-  const isCartEmpty = cart.products.length === 0;
+  const isCartEmpty = products.length === 0;
   const shippingFee = calculateShippingFee(cartPrice);
-  const finalTotal = cart.totalPrice + shippingFee;
+  const finalTotal = cartPrice + shippingFee;
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (isCartEmpty || !paymentMethod) return;
-    if (shippingAddress) {
-      navigate("/order", {
-        replace: true,
-        state: {
-          checkout: true,
-          orderData: {
-            items: structuredClone(cart.products),
-            shippingFee: calculateShippingFee(cart.totalPrice),
-            totalPrice: cart.totalPrice + calculateShippingFee(cart.totalPrice),
-            orderId: Date.now(),
-          },
-        },
-      });
-      toast.info("Order placed");
-    } else {
-      toast.error("Fill shipping/billing details");
-    }
-  };
 
-  const handleplaceOrder = () => {
     if (isCartEmpty) {
       toast.error("Please add items to cart");
+      return;
     }
     if (!paymentMethod) {
       toast.error("Select a Payment Method");
+      return;
     }
+    if (!shippingAddress) {
+      toast.error("Fill shipping/billing details");
+      return;
+    }
+
+    navigate("/order", {
+      replace: true,
+      state: {
+        checkout: true,
+        orderData: {
+          items: structuredClone(products),
+          shippingFee,
+          totalPrice: finalTotal,
+          orderId: Date.now(),
+        },
+      },
+    });
+    toast.info("Order placed");
   };
 
   return (
-    <form onSubmit={handleSubmit} className={styles.checkout}>
+    <form onSubmit={handleSubmit} className={styles.checkout} noValidate>
       <h2>Checkout</h2>
       <div className={styles.divisions}>
         <div className={styles.checkoutLeft}>
@@ -74,8 +74,8 @@ export const Checkout = ({ shippingFormData, shippingAddress, cart }) => {
           <b>Total Price: ${finalTotal.toFixed(2)}</b>
           <small>&nbsp;includes shipping</small>
           <button
+            type="submit"
             className={`accent ${isCartEmpty || !paymentMethod ? styles.disabledBtn : ""}`}
-            onClick={handleplaceOrder}
           >
             Place an Order
           </button>

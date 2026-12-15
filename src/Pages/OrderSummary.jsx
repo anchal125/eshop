@@ -94,7 +94,6 @@ export const OrderSummary = () => {
           <b>Total Price: ${orderData.totalPrice.toFixed(2)}</b>
         </p>
       </div>
-      )
       <Link to="/shop">
         <button className="accent">Continue Shipping</button>
       </Link>

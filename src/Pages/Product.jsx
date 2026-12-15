@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Loader } from "../Components";
 import { toast } from "react-toastify";
+import { CLOTHING_SIZES } from "../constants";
+import { isClothingProduct } from "../utils/helpers";
 
 export const Product = () => {
   const dispatch = useDispatch();
@@ -42,11 +44,26 @@ export const Product = () => {
     return <Loader />;
   }
 
+  if (!product) return null;
+  const isClothing = isClothingProduct(product);
+
+  const handleAddToCart = () => {
+    if (isClothing && !CLOTHING_SIZES.includes(selectedSize)) {
+      toast.error("Please select a size");
+      return;
+    }
+
+    const cartItem = isClothing ? { ...product, size: selectedSize } : product;
+
+    dispatch(AddToCart(cartItem));
+    toast(`${product.title} added to cart`);
+  };
+
   return (
     <div className={styles.product}>
       <div className={styles.divisions}>
         <div className={styles.left}>
-          <img loading="lazy" src={product.image} alt="" />
+          <img src={product.image} alt="" />
         </div>
         <div className={styles.right}>
           <h2>{product.title}</h2>
@@ -55,13 +72,13 @@ export const Product = () => {
             {product.rating.count} ratings
           </div>
           <hr />
-          {product.category.includes("clothing") && (
+          {isClothing && (
             <div className={styles.sizeselect}>
               <p>
                 <b>Select Size:</b>
               </p>
               <div className={styles.sizes}>
-                {["S", "M", "L"].map((size) => (
+                {CLOTHING_SIZES.map((size) => (
                   <button
                     key={size}
                     onClick={() => handleSizeSelect(size)}
@@ -97,13 +114,7 @@ export const Product = () => {
           >
             inclusive of all taxes
           </small>
-          <button
-            onClick={() => {
-              dispatch(AddToCart(product));
-              toast(`${product.title} added to cart`);
-            }}
-            className="accent"
-          >
+          <button onClick={handleAddToCart} className="accent">
             Add to Cart{" "}
             <span aria-hidden="true">
               <HiMiniShoppingCart size={20} />

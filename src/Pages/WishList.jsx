@@ -8,15 +8,29 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { toast } from "react-toastify";
 import { useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { getProductUrl, isClothingProduct } from "../utils/helpers.js";
 import { ProductCard } from "../Components";
 
 export const WishList = () => {
   const containerRef = useRef(null);
+  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   let wishList = useSelector((state) => state.wishList);
   useLocalStorageSync("wishList", wishList);
   let { products, totalItems } = wishList;
+
+  const handleQuickAdd = (item) => {
+    if (isClothingProduct(item)) {
+      navigate(getProductUrl(item));
+      return;
+    }
+
+    dispatch(AddToCart(item));
+    dispatch(removeFromWishList(item.id));
+    toast(`${item.title} added to cart`);
+  };
 
   useGSAP(
     () => {
@@ -55,23 +69,21 @@ export const WishList = () => {
         {products.map((item) => (
           <ProductCard item={item} key={item.id}>
             <button
-              onClick={(e) => {
-                e.stopPropagation();
-                dispatch(AddToCart(item));
-                dispatch(removeFromWishList(item.id));
-                toast(`${item.title} added to cart`);
-              }}
+              onClick={() => handleQuickAdd(item)}
               className={`${styles.addToCart} accent`}
-              aria-label={`Add ${item.title} to cart`}
+              aria-label={
+                isClothingProduct(item)
+                  ? `Select size for ${item.title}`
+                  : `Add ${item.title} to cart`
+              }
             >
-              Add to Cart
+              {isClothingProduct(item) ? "Select Size" : "Add to Cart"}
             </button>
             <button
               className={styles.removeFromWishList}
               aria-label={`remove ${item.title} from wishlist`}
               style={{ background: "transparent" }}
-              onClick={(e) => {
-                e.stopPropagation();
+              onClick={() => {
                 dispatch(removeFromWishList(item.id));
                 toast(`${item.title} removed from wishlist`);
               }}

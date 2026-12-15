@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import styles from "./OrderSummary.module.css";
 import { ResetCart } from "../redux/cartSlice";
+import { getCartItemKey } from "../utils/helpers.js";
 import { useDispatch } from "react-redux";
 import { useEffect } from "react";
 import Confetti from "react-confetti";
@@ -65,8 +66,10 @@ export const OrderSummary = ({ shippingAddress }) => {
             <b>Items Ordered</b>
           </p>
           {orderData.items.map((item) => (
-            <p key={item.id}>
-              {item.title} x{item.count} <b>${item.price.toFixed(2)}</b>
+            <p key={getCartItemKey(item)}>
+              {item.title}
+              {item.size && ` (Size: ${item.size})`} x{item.count}{" "}
+              <b>${item.price.toFixed(2)}</b>
             </p>
           ))}
 

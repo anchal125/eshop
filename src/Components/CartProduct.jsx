@@ -6,26 +6,30 @@ import { toast } from "react-toastify";
 
 export const CartProduct = ({ item }) => {
   const dispatch = useDispatch();
+  const itemLabel = item.size ? `${item.title}, size ${item.size}` : item.title;
   return (
     <tr>
       <td>
         <div className={styles.cartProduct}>
           <img src={item.image} alt="" />
-          <p>{item.title}</p>
+          <div>
+            <p>{item.title}</p>
+            {item.size && <small>Size: {item.size}</small>}
+          </div>
         </div>
       </td>
       <td>${item.price.toFixed(2)}</td>
       <td>
         <div className={styles.changeQuantity}>
           <button
-            aria-label="Increase quantity"
+            aria-label={`Increase quantity of ${itemLabel}`}
             onClick={() => dispatch(AddToCart(item))}
           >
             <span aria-hidden="true">+</span>
           </button>
           <span style={{ textAlign: "center" }}>{item.count}</span>
           <button
-            aria-label="Decrease quantity"
+            aria-label={`Decrease quantity of ${itemLabel}`}
             onClick={() => dispatch(DecrementCount(item))}
           >
             <span aria-hidden="true">-</span>
@@ -35,11 +39,11 @@ export const CartProduct = ({ item }) => {
       <td>${(item.count * item.price).toFixed(2)}</td>
       <td style={{ cursor: "pointer", userSelect: "none" }}>
         <button
-          aria-label={`remove ${item.title} from cart`}
+          aria-label={`remove ${itemLabel} from cart`}
           style={{ background: "transparent" }}
           onClick={() => {
             dispatch(RemoveFromCart(item));
-            toast(`${item.title} removed from cart`)
+            toast(`${itemLabel} removed from cart`);
           }}
         >
           <span aria-hidden="true">🗑️</span>

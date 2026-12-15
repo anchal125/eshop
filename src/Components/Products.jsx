@@ -7,6 +7,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { toast } from "react-toastify";
+import { getProductUrl, isClothingProduct } from "../utils/helpers.js";
+import { useNavigate } from "react-router-dom";
 
 import { ProductCard } from "./ProductCard";
 
@@ -14,7 +16,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const Products = ({ products }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const containerRef = useRef();
+
+  const handleQuickAdd = (item) => {
+    if (isClothingProduct(item)) {
+      navigate(getProductUrl(item));
+      return;
+    }
+
+    dispatch(AddToCart(item));
+    toast(`${item.title} added to cart`);
+  };
 
   useGSAP(
     () => {
@@ -36,17 +49,20 @@ export const Products = ({ products }) => {
         <ProductCard item={item} key={item.id}>
           <button
             className={`${styles.addToCart} accent`}
-            onClick={() => {
-              dispatch(AddToCart(item));
-              toast(`${item.title} added to cart`);
-            }}
-            aria-label={`Add ${item.title} to cart`}
+            onClick={() => handleQuickAdd(item)}
+            aria-label={
+              isClothingProduct(item)
+                ? `Select size for ${item.title}`
+                : `Add ${item.title} to cart`
+            }
           >
             <span aria-hidden="true" className={styles.plus}>
               ➕
             </span>
 
-            <span className={styles.add}>Add to Cart</span>
+            <span className={styles.add}>
+              {isClothingProduct(item) ? "Select Size" : "Add to Cart"}
+            </span>
           </button>
 
           <button

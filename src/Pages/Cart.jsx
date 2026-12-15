@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useContext } from "react";
 import { ModalContext } from "../Context/ModalContext";
-import { calculateShippingFee } from "../utils/helpers";
+import { calculateShippingFee, getCartItemKey } from "../utils/helpers.js";
 
 export const Cart = ({ cart, shippingAddress }) => {
   const { products, totalPrice: cartPrice, totalQuantity, totalItems } = cart;
@@ -45,7 +45,7 @@ export const Cart = ({ cart, shippingAddress }) => {
             </thead>
             <tbody>
               {products.map((item) => (
-                <CartProduct key={item.id} item={item} />
+                <CartProduct key={getCartItemKey(item)} item={item} />
               ))}
             </tbody>
           </table>

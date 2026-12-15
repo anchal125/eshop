@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { CheckoutInfo } from "../Components";
 import styles from "./Checkout.module.css";
 import { toast } from "react-toastify";
-import { calculateShippingFee } from "../utils/helpers";
+import { calculateShippingFee, getCartItemKey } from "../utils/helpers";
 import { useState } from "react";
 
 export const Checkout = ({ shippingFormData, shippingAddress, cart }) => {
@@ -58,11 +58,18 @@ export const Checkout = ({ shippingFormData, shippingAddress, cart }) => {
         <div className={styles.checkoutRight}>
           <h4>Order Summary</h4>
           {products.map((product) => (
-            <div className={styles.product} key={product.id}>
+            <div className={styles.product} key={getCartItemKey(product)}>
               <div className={styles.title}>
                 <img loading="lazy" src={product.image} alt={product.title} />
                 <div className={styles.info}>
                   <p>{product.title}</p>
+
+                  {product.size && (
+                    <p>
+                      <small>Size: {product.size}</small>
+                    </p>
+                  )}
+
                   <small>
                     ${product.price.toFixed(2)} x {product.count}
                   </small>

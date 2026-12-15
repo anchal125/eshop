@@ -4,8 +4,11 @@ import styles from "./Checkout.module.css";
 import { toast } from "react-toastify";
 import { calculateShippingFee, getCartItemKey } from "../utils/helpers";
 import { useState } from "react";
+import { ResetCart } from "../redux/cartSlice";
+import { useDispatch } from "react-redux";
 
 export const Checkout = ({ shippingFormData, shippingAddress, cart }) => {
+  const dispatch = useDispatch();
   const { products, totalPrice: cartPrice } = cart;
   const [paymentMethod, setPaymentMethod] = useState(null);
   const navigate = useNavigate();
@@ -28,16 +31,21 @@ export const Checkout = ({ shippingFormData, shippingAddress, cart }) => {
       return;
     }
 
+    const orderData = {
+      orderId: Date.now(),
+      items: structuredClone(products),
+      shippingAddress,
+      shippingFee,
+      totalPrice: finalTotal,
+    };
+
+    dispatch(ResetCart());
+
     navigate("/order", {
       replace: true,
       state: {
         checkout: true,
-        orderData: {
-          items: structuredClone(products),
-          shippingFee,
-          totalPrice: finalTotal,
-          orderId: Date.now(),
-        },
+        orderData,
       },
     });
     toast.info("Order placed");

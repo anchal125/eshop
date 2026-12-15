@@ -122,10 +122,7 @@ function App() {
                   />
                 }
               />
-              <Route
-                path="/order"
-                element={<OrderSummary shippingAddress={shippingAddress} />}
-              />
+              <Route path="/order" element={<OrderSummary />} />
               <Route path="/about" element={<About />} />
               <Route path="/product/:name/:id" element={<Product />} />
               <Route path="/error" element={<Error />} />

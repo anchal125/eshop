@@ -2,7 +2,6 @@ import { Route, Routes } from "react-router-dom";
 import { useLocalStorageSync } from "./hooks/useLocalStorageSync";
 import { ShippingFormTemplate } from "./constants";
 import { useContext, useState } from "react";
-import { useSelector } from "react-redux";
 import { Suspense, lazy } from "react";
 import { Error } from "./Pages/Error";
 import {
@@ -62,12 +61,10 @@ function App() {
     getStoredValue("shippingFormData", ShippingFormTemplate),
   );
   const [input, setInput] = useState("");
-  const cart = useSelector((state) => state.cart);
   const shippingAddress = deriveAddress(shippingFormData);
   const [name, setName] = useState("");
   const { modalOpen, closeModal } = useContext(ModalContext);
 
-  useLocalStorageSync("cart", cart);
   useLocalStorageSync("shippingFormData", shippingFormData);
   useLocalStorageSync("theme", theme);
 
@@ -109,7 +106,7 @@ function App() {
               <Route path="/shop" element={<Shop input={input} />} />
               <Route
                 path="/cart"
-                element={<Cart cart={cart} shippingAddress={shippingAddress} />}
+                element={<Cart shippingAddress={shippingAddress} />}
               />
               <Route path="/wishList" element={<WishList />} />
               <Route
@@ -118,7 +115,6 @@ function App() {
                   <Checkout
                     shippingFormData={shippingFormData}
                     shippingAddress={shippingAddress}
-                    cart={cart}
                   />
                 }
               />

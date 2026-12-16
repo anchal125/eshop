@@ -6,12 +6,12 @@ import { useContext } from "react";
 
 import styles from "./Header.module.css";
 import { ModalContext } from "../Context/ModalContext";
+import { selectCartTotalUnits } from "../redux/cartSelectors";
 
 export const Header = ({ input, setInput, name, theme, setTheme }) => {
   const navigate = useNavigate();
   const { setModalOpen } = useContext(ModalContext);
-  const { totalQuantity } = useSelector((state) => state.cart);
-
+  const totalUnits = useSelector(selectCartTotalUnits);
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };
@@ -82,13 +82,13 @@ export const Header = ({ input, setInput, name, theme, setTheme }) => {
           <NavLink
             className={styles.cart}
             to="/cart"
-            aria-label={`Cart (${totalQuantity} items)`}
+            aria-label={`Cart (${totalUnits} ${totalUnits === 1 ? "item" : "items"})`}
           >
             <FaShoppingCart style={{ color: "blue" }} aria-hidden="true" />
 
-            {totalQuantity > 0 && (
+            {totalUnits > 0 && (
               <small className={`accent ${styles.cartQuantity}`}>
-                {totalQuantity}
+                {totalUnits}
               </small>
             )}
           </NavLink>

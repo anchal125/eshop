@@ -1,26 +1,62 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { getCartItemKey } from "../utils/helpers.js";
+import { CLOTHING_SIZES } from "../constants/productConstants.js";
 
 const defaultState = {
   products: [],
-  totalPrice: 0,
-  totalQuantity: 0,
-  totalItems: 0,
+};
+
+const isValidCartItem = (item) => {
+  return (
+    Number.isSafeInteger(item?.id) &&
+    item.id > 0 &&
+    typeof item.title === "string" &&
+    item.title.trim() !== "" &&
+    Number.isFinite(item.price) &&
+    item.price >= 0 &&
+    Number.isSafeInteger(item.count) &&
+    item.count > 0 &&
+    (item.size == null || CLOTHING_SIZES.includes(item.size))
+  );
+};
+
+const normalizeCartProducts = (products) => {
+  const productsByKey = new Map();
+
+  for (const item of products) {
+    if (!isValidCartItem(item)) continue;
+
+    const key = getCartItemKey(item);
+    const existingItem = productsByKey.get(key);
+
+    if (existingItem) {
+      const count = existingItem.count + item.count;
+
+      if (Number.isSafeInteger(count)) {
+        existingItem.count = count;
+      }
+    } else {
+      productsByKey.set(key, { ...item });
+    }
+  }
+
+  return Array.from(productsByKey.values());
 };
 
 const getInitialState = () => {
   try {
     const savedCart = localStorage.getItem("cart");
+
     if (!savedCart) return defaultState;
 
     const parsed = JSON.parse(savedCart);
-    const products = parsed.products;
+
+    if (!Array.isArray(parsed?.products)) {
+      return defaultState;
+    }
 
     return {
-      products,
-      totalPrice: Number(parsed?.totalPrice) || 0,
-      totalQuantity: Number(parsed?.totalQuantity) || 0,
-      totalItems: Number(parsed?.totalItems) || products.length,
+      products: normalizeCartProducts(parsed.products),
     };
   } catch {
     return defaultState;
@@ -47,23 +83,13 @@ const cartSlice = createSlice({
         state.products[index].count += 1;
       } else {
         state.products.push({ ...newItem, count: 1 });
-        state.totalQuantity += 1;
       }
-
-      state.totalPrice += newItem.price;
-      state.totalItems += 1;
     },
 
     RemoveFromCart(state, action) {
       const index = findCartItemIndex(state.products, action.payload);
 
       if (index === -1) return;
-
-      const item = state.products[index];
-
-      state.totalQuantity -= 1;
-      state.totalItems -= item.count;
-      state.totalPrice -= item.price * item.count;
 
       state.products.splice(index, 1);
     },
@@ -75,22 +101,14 @@ const cartSlice = createSlice({
 
       const item = state.products[index];
 
-      item.count -= 1;
-      state.totalPrice -= item.price;
-      state.totalItems -= 1;
-
-      if (item.count === 0) {
+      if (item.count > 1) {
+        item.count -= 1;
+      } else {
         state.products.splice(index, 1);
-        state.totalQuantity -= 1;
       }
     },
 
-    ResetCart: () => ({
-      products: [],
-      totalPrice: 0,
-      totalQuantity: 0,
-      totalItems: 0,
-    }),
+    ResetCart: () => defaultState,
   },
 });
 

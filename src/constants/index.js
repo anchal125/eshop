@@ -1,6 +1,6 @@
-import men from "./assets/men.png";
-import women from "./assets/women.png";
-import kid from "./assets/kid.png";
+import men from "../assets/men.png";
+import women from "../assets/women.png";
+import kid from "../assets/kid.png";
 
 export const categories = [
   "Electronics",
@@ -173,5 +173,3 @@ export const heroImages = [
       "https://res.cloudinary.com/dbnfaajnx/image/upload/q_auto:best/v1781565996/shopping2_j1w5xa.avif",
   },
 ];
-
-export const CLOTHING_SIZES = ["S", "M", "L"];

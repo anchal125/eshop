@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Loader } from "../Components";
 import { toast } from "react-toastify";
-import { CLOTHING_SIZES } from "../constants";
+import { CLOTHING_SIZES } from "../constants/productConstants";
 import { isClothingProduct } from "../utils/helpers";
 
 export const Product = () => {

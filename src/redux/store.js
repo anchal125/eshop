@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import productReducer from "./productSlice";
 import cartReducer from "./cartSlice";
 import wishListReducer from "./wishListSlice";
+import { subscribeToCartPersistence } from "./cartPersistence.js";
 
 export const store = configureStore({
   reducer: {
@@ -10,3 +11,5 @@ export const store = configureStore({
     wishList: wishListReducer,
   },
 });
+
+subscribeToCartPersistence(store);

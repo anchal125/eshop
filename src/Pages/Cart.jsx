@@ -5,14 +5,26 @@ import { toast } from "react-toastify";
 import { useContext } from "react";
 import { ModalContext } from "../Context/ModalContext";
 import { calculateShippingFee, getCartItemKey } from "../utils/helpers.js";
+import {
+  selectCartProducts,
+  selectCartLineCount,
+  selectCartTotalUnits,
+  selectCartSubtotal,
+} from "../redux/cartSelectors.js";
+import { useSelector } from "react-redux";
 
-export const Cart = ({ cart, shippingAddress }) => {
-  const { products, totalPrice: cartPrice, totalQuantity, totalItems } = cart;
+export const Cart = ({ shippingAddress }) => {
+  const products = useSelector(selectCartProducts);
+  const lineCount = useSelector(selectCartLineCount);
+  const totalUnits = useSelector(selectCartTotalUnits);
+  const subtotal = useSelector(selectCartSubtotal);
   const navigate = useNavigate();
   const { setModalOpen } = useContext(ModalContext);
 
-  const shippingFee = calculateShippingFee(cartPrice);
-  const finalTotal = cart.totalPrice + shippingFee;
+  const shippingFee = calculateShippingFee(subtotal);
+  const finalTotal = subtotal + shippingFee;
+
+  const isCartEmpty = lineCount === 0;
 
   const toCheckout = () => {
     setModalOpen("shipping");
@@ -24,7 +36,7 @@ export const Cart = ({ cart, shippingAddress }) => {
 
   return (
     <div>
-      {totalQuantity === 0 ? (
+      {isCartEmpty ? (
         <big
           style={{ marginTop: "1rem", display: "block", textAlign: "center" }}
         >
@@ -52,7 +64,7 @@ export const Cart = ({ cart, shippingAddress }) => {
 
           <div className={styles.right}>
             <b>Cart Total</b>
-            <p>Total Items: {totalItems}</p>
+            <p>Total Items: {totalUnits}</p>
             <p>Shipping: ${shippingFee}</p>
             <p>
               Shipping to: <b>{shippingAddress}</b>

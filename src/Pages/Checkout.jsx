@@ -5,16 +5,21 @@ import { toast } from "react-toastify";
 import { calculateShippingFee, getCartItemKey } from "../utils/helpers";
 import { useState } from "react";
 import { ResetCart } from "../redux/cartSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  selectCartProducts,
+  selectCartSubtotal,
+} from "../redux/cartSelectors.js";
 
-export const Checkout = ({ shippingFormData, shippingAddress, cart }) => {
+export const Checkout = ({ shippingFormData, shippingAddress }) => {
   const dispatch = useDispatch();
-  const { products, totalPrice: cartPrice } = cart;
+  const products = useSelector(selectCartProducts);
+  const subtotal = useSelector(selectCartSubtotal);
   const [paymentMethod, setPaymentMethod] = useState(null);
   const navigate = useNavigate();
   const isCartEmpty = products.length === 0;
-  const shippingFee = calculateShippingFee(cartPrice);
-  const finalTotal = cartPrice + shippingFee;
+  const shippingFee = calculateShippingFee(subtotal);
+  const finalTotal = subtotal + shippingFee;
   const handleSubmit = (e) => {
     e.preventDefault();
 

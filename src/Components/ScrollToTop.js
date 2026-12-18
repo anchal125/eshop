@@ -1,14 +1,28 @@
-import { useEffect } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { ModalContext } from "../Context/ModalContext";
 
 const ScrollToTop = () => {
-  // Extracts pathname property(key) from an object
   const { pathname } = useLocation();
+  const { modalOpen } = useContext(ModalContext);
 
-  // Automatically scrolls to top whenever pathname changes
+  const previousPathname = useRef(pathname);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+
+    if (modalOpen) return;
+
+    previousPathname.current = pathname;
+
+    const mainContent = document.getElementById("main-content");
+
+    mainContent?.focus({ preventScroll: true });
+  }, [pathname, modalOpen]);
 
   return null;
 };

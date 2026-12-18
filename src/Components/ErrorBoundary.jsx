@@ -18,7 +18,7 @@ export class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div style={{ padding: "2rem", textAlign: "center" }}>
-          <h2>Something went wrong</h2>
+          <h1 style={{ fontSize: "1.5em" }}>Something went wrong</h1>
           <button
             onClick={() => {
               this.setState({ hasError: false });

@@ -4,6 +4,7 @@ import { getCartItemKey } from "../utils/helpers.js";
 import { useEffect } from "react";
 import Confetti from "react-confetti";
 import { useWindowSize } from "react-use";
+import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import { toast } from "react-toastify";
 
 const isValidOrder = (order) => {
@@ -39,6 +40,8 @@ export const OrderSummary = () => {
 
   const { width, height } = useWindowSize();
 
+  const prefersReducedMotion = useReducedMotion();
+
   useEffect(() => {
     if (!hasValidOrder) {
       toast.error("Order details are unavailable.", {
@@ -55,33 +58,27 @@ export const OrderSummary = () => {
 
   return (
     <div className={styles.orderpg}>
-      <Confetti
-        width={width}
-        height={height}
-        recycle={false}
-        numberOfPieces={300}
-      />
-      <big>Thank you for your order</big>
+      {!prefersReducedMotion && (
+        <Confetti
+          width={width}
+          height={height}
+          recycle={false}
+          numberOfPieces={300}
+        />
+      )}
+      <h1>Thank you for your order</h1>
       <p>Your order has been placed successfully.</p>
       <div className={styles.orderSummary}>
-        <p>
-          <b>Order Summary</b>
-        </p>
+        <h2>Order Summary</h2>
         <p>Order no: {orderData.orderId}</p>
 
-        <p>
-          <b>Shipping info</b>
-        </p>
+        <h3>Shipping info</h3>
         <p>{orderData.shippingAddress}</p>
 
-        <p>
-          <b>Shipping Fee</b>
-        </p>
+        <h3>Shipping Fee</h3>
         <p>${orderData.shippingFee}</p>
 
-        <p>
-          <b>Items Ordered</b>
-        </p>
+        <h3>Items Ordered</h3>
         {orderData.items.map((item) => (
           <p key={getCartItemKey(item)}>
             {item.title}
@@ -94,8 +91,8 @@ export const OrderSummary = () => {
           <b>Total Price: ${orderData.totalPrice.toFixed(2)}</b>
         </p>
       </div>
-      <Link to="/shop">
-        <button className="accent">Continue Shipping</button>
+      <Link to="/shop" className={`accent ${styles.continueShopping}`}>
+        Continue Shopping
       </Link>
     </div>
   );

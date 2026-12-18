@@ -1,6 +1,9 @@
 .cursor {
   z-index: 1003;
   position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
   width: 20px;
   height: 20px;
   background: color-mix(in srgb, var(--accent-background), transparent 10%);

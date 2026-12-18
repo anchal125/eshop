@@ -3,29 +3,34 @@ import about from "../assets/about.png";
 import shopping from "../assets/shopping.mp4";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import { SplitText } from "gsap/SplitText";
 import { useRef } from "react";
 gsap.registerPlugin(SplitText);
 
 export const About = () => {
+  const prefersReducedMotion = useReducedMotion();
   const titleRef = useRef(null);
 
-  useGSAP(() => {
-    if (!titleRef.current) return;
-    const split = new SplitText(titleRef.current, { type: "chars, words" });
+  useGSAP(
+    () => {
+      if (!titleRef.current || prefersReducedMotion) return;
+      const split = new SplitText(titleRef.current, { type: "chars, words" });
 
-    gsap.from(split.chars, {
-      y: 100,
-      duration: 1,
-      autoAlpha: 0,
-      color: "purple",
-      delay: 2.5,
-      stagger: {
-        amount: 0.5,
-        from: "random",
-      },
-    });
-  });
+      gsap.from(split.chars, {
+        y: 100,
+        duration: 1,
+        autoAlpha: 0,
+        color: "purple",
+        delay: 2.5,
+        stagger: {
+          amount: 0.5,
+          from: "random",
+        },
+      });
+    },
+    { dependencies: [prefersReducedMotion], revertOnUpdate: true },
+  );
 
   return (
     <div className={styles.about}>

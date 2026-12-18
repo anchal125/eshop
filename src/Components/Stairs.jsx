@@ -3,16 +3,18 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useLocation } from "react-router-dom";
 import { useRef } from "react";
+import { useReducedMotion } from "../hooks/useReducedMotion.js";
 
 export const Stairs = ({ children }) => {
   const { pathname } = useLocation();
-
+  const prefersReducedMotion = useReducedMotion();
   const stairsContainerRef = useRef();
   const stairsRef = useRef();
   const pageRef = useRef();
 
   useGSAP(
     () => {
+      if (prefersReducedMotion) return;
       const stairs = stairsRef.current.children;
       const page = pageRef.current;
       const container = stairsContainerRef.current;
@@ -49,7 +51,7 @@ export const Stairs = ({ children }) => {
           "-=0.8",
         );
     },
-    { dependencies: [pathname], revertOnUpdate: true },
+    { dependencies: [pathname, prefersReducedMotion], revertOnUpdate: true },
   );
 
   return (

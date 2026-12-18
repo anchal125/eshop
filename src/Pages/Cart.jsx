@@ -36,12 +36,15 @@ export const Cart = ({ shippingAddress }) => {
 
   return (
     <div>
+      <h1 className="visuallyHidden">Shopping Cart</h1>
+
       {isCartEmpty ? (
         <big
           style={{ marginTop: "1rem", display: "block", textAlign: "center" }}
         >
           {" "}
-          Your cart is empty. Please add items to make me happy. 😃
+          Your cart is empty. Please add items to make me happy.{" "}
+          <span aria-hidden="true">😃</span>
         </big>
       ) : (
         <div className={styles.divisions}>
@@ -63,7 +66,7 @@ export const Cart = ({ shippingAddress }) => {
           </table>
 
           <div className={styles.right}>
-            <b>Cart Total</b>
+            <h2>Cart Total</h2>
             <p>Total Items: {totalUnits}</p>
             <p>Shipping: ${shippingFee}</p>
             <p>

@@ -24,7 +24,7 @@ export const CheckoutInfo = ({
       </button>
       <Accordian defaultActive={2} multiple={false}>
         <AccordianItem className={styles.accordianItem}>
-          <h3>Billing Information</h3>
+          <h2>Billing Information</h2>
           {Object.values(shippingFormData)
             .slice(0, 4)
             .map((item) => (
@@ -35,7 +35,7 @@ export const CheckoutInfo = ({
         </AccordianItem>
 
         <AccordianItem className={styles.accordianItem}>
-          <h3>Shipping Information</h3>
+          <h2>Shipping Information</h2>
           {Object.values(shippingFormData)
             .slice(4)
             .map((item) => (
@@ -46,7 +46,7 @@ export const CheckoutInfo = ({
         </AccordianItem>
 
         <AccordianItem className={styles.accordianItem}>
-          <h3>Payment Option</h3>
+          <h2>Payment Option</h2>
           {
             <>
               <label htmlFor="upi">UPI</label>

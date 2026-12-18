@@ -2,13 +2,16 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import SplitText from "gsap/SplitText";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { useReducedMotion } from "./useReducedMotion.js";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
 export const useTextAnimation = (enabled = true, withScroll = false) => {
+  const prefersReducedMotion = useReducedMotion();
+
   useGSAP(
     () => {
-      if (!enabled) {
+      if (!enabled || prefersReducedMotion) {
         return;
       }
       const elements = gsap.utils.toArray(".animateText");
@@ -34,6 +37,9 @@ export const useTextAnimation = (enabled = true, withScroll = false) => {
         });
       });
     },
-    { dependencies: [enabled, withScroll] },
+    {
+      dependencies: [enabled, withScroll, prefersReducedMotion],
+      revertOnUpdate: true,
+    },
   );
 };

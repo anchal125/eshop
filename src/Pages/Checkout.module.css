@@ -1,5 +1,9 @@
 .checkout {
   flex: 1;
+
+  > h1 {
+    font-size: 1.5em;
+  }
 }
 
 .divisions {
@@ -25,7 +29,8 @@
   min-width: 240px;
   width: calc(31% - 0.9rem);
 
-  h4 {
+  > h2 {
+    font-size: 1em;
     margin-bottom: 0.6rem;
   }
 

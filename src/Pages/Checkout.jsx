@@ -58,7 +58,7 @@ export const Checkout = ({ shippingFormData, shippingAddress }) => {
 
   return (
     <form onSubmit={handleSubmit} className={styles.checkout} noValidate>
-      <h2>Checkout</h2>
+      <h1>Checkout</h1>
       <div className={styles.divisions}>
         <div className={styles.checkoutLeft}>
           <CheckoutInfo
@@ -69,7 +69,7 @@ export const Checkout = ({ shippingFormData, shippingAddress }) => {
         </div>
 
         <div className={styles.checkoutRight}>
-          <h4>Order Summary</h4>
+          <h2>Order Summary</h2>
           {products.map((product) => (
             <div className={styles.product} key={getCartItemKey(product)}>
               <div className={styles.title}>

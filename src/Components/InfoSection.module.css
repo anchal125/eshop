@@ -19,7 +19,11 @@
       left: 0;
       height: 100%;
       width: 0.2rem;
-      transition: all 0.5s;
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          width 0.5s,
+          height 0.5s;
+      }
     }
 
     &:hover::after {

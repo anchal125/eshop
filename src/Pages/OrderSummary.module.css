@@ -2,14 +2,29 @@
   margin-top: 0.7rem;
 }
 
-.orderpg button {
-  margin-top: 0.7rem;
+.orderpg > h1 {
+  font-size: larger;
+  font-weight: normal;
+}
+
+.continueShopping {
+  display: inline-block;
   padding: 0.4rem;
+}
+
+.continueShopping:active {
+  transform: scale(1.04);
 }
 
 .orderSummary {
   background: var(--surface-muted-bg);
   padding: 0.4rem 0.8rem;
+
+  > h2,
+  > h3 {
+    font-size: 1em;
+  }
+
   > * {
     margin-top: 0.5rem;
   }

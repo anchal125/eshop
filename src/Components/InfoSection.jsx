@@ -3,15 +3,18 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { serviceCards } from "../constants";
+import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import styles from "./InfoSection.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const InfoSection = () => {
   const containerRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useGSAP(
     () => {
+      if (prefersReducedMotion) return;
       const cards = gsap.utils.toArray(".card");
       cards.forEach((card) => {
         gsap.from(card, {
@@ -27,7 +30,11 @@ export const InfoSection = () => {
         });
       });
     },
-    { scope: containerRef },
+    {
+      scope: containerRef,
+      dependencies: [prefersReducedMotion],
+      revertOnUpdate: true,
+    },
   );
 
   return (

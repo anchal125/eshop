@@ -6,6 +6,7 @@ import { useLocalStorageSync } from "../hooks/useLocalStorageSync";
 import { BiSolidShoppingBags } from "react-icons/bi";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import { toast } from "react-toastify";
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -14,12 +15,14 @@ import { ProductCard } from "../Components";
 
 export const WishList = () => {
   const containerRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   let wishList = useSelector((state) => state.wishList);
   useLocalStorageSync("wishList", wishList);
   let { products, totalItems } = wishList;
+  const isEmpty = totalItems === 0;
 
   const handleQuickAdd = (item) => {
     if (isClothingProduct(item)) {
@@ -34,6 +37,8 @@ export const WishList = () => {
 
   useGSAP(
     () => {
+      if (prefersReducedMotion || !isEmpty) return;
+
       gsap.fromTo(
         ".Icon",
         { rotation: -7, transformOrigin: "50% 0%" },
@@ -47,24 +52,30 @@ export const WishList = () => {
         },
       );
     },
-    { scope: containerRef },
+    {
+      scope: containerRef,
+      dependencies: [prefersReducedMotion, isEmpty],
+      revertOnUpdate: true,
+    },
   );
 
-  if (totalItems == 0) {
+  if (isEmpty) {
     return (
       <div ref={containerRef} className={styles.emptyList}>
+        <h1 className="visuallyHidden">My Wishlist</h1>
         <BiSolidShoppingBags
+          aria-hidden="true"
           className={`Icon ${styles.Icon}`}
           style={{ color: "orange" }}
         />
-        <h3>The wishlist is empty.</h3>
+        <p>The wishlist is empty.</p>
       </div>
     );
   }
 
   return (
     <div>
-      <h3>My Wishlist - {totalItems} </h3>
+      <h1 className={styles.wishlistTitle}>My Wishlist - {totalItems}</h1>
       <div className={`cards ${styles.cards}`}>
         {products.map((item) => (
           <ProductCard item={item} key={item.id}>

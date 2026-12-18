@@ -6,6 +6,7 @@ import { useDispatch } from "react-redux";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import { toast } from "react-toastify";
 import { getProductUrl, isClothingProduct } from "../utils/helpers.js";
 import { useNavigate } from "react-router-dom";
@@ -18,6 +19,7 @@ export const Products = ({ products }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const containerRef = useRef();
+  const prefersReducedMotion = useReducedMotion();
 
   const handleQuickAdd = (item) => {
     if (isClothingProduct(item)) {
@@ -31,6 +33,8 @@ export const Products = ({ products }) => {
 
   useGSAP(
     () => {
+      if (prefersReducedMotion) return;
+
       gsap.utils.toArray(".card").forEach((card) => {
         gsap.from(card, {
           y: 100,
@@ -40,7 +44,11 @@ export const Products = ({ products }) => {
         });
       });
     },
-    { scope: containerRef },
+    {
+      scope: containerRef,
+      dependencies: [prefersReducedMotion],
+      revertOnUpdate: true,
+    },
   );
 
   return (

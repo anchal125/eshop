@@ -30,12 +30,15 @@ export const Shop = ({ input }) => {
   return (
     <div className={styles.products}>
       {loading ? (
-        <Loader />
+        <Loader message="Loading products..." />
       ) : (
         <>
-          <h2 className="animateText" style={{ textAlign: "center" }}>
+          <h1
+            className="animateText"
+            style={{ textAlign: "center", fontSize: "1.5em" }}
+          >
             Shop
-          </h2>
+          </h1>
           {filteredProducts.length ? (
             <Products products={filteredProducts} />
           ) : (

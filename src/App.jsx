@@ -70,6 +70,9 @@ function App() {
 
   return (
     <div data-theme={theme} className="app">
+      <a href="#main-content" className="skipLink">
+        Skip to main content
+      </a>
       <CustomCursor />
 
       {modalOpen && (
@@ -98,9 +101,9 @@ function App() {
         theme={theme}
         setTheme={setTheme}
       />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <ErrorBoundary>
-          <Suspense fallback={<Loader />}>
+          <Suspense fallback={<Loader message="Loading page..." />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/shop" element={<Shop input={input} />} />

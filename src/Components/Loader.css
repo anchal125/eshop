@@ -27,7 +27,11 @@
       #0000
     )
     bottom/100% 50% no-repeat;
-  animation: l8 2s infinite;
+  transform: rotate(0.5turn);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: l8 2s infinite;
+  }
 }
 @keyframes l8 {
   0%,

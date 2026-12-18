@@ -50,6 +50,9 @@ table {
 }
 
 .right {
+  h2 {
+    font-size: 1rem;
+  }
   align-self: start;
   width: calc(25% - 0.9rem);
   min-width: 200px;

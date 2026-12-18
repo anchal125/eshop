@@ -12,6 +12,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { HiCursorClick } from "react-icons/hi";
 import { useGSAP } from "@gsap/react";
+import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import { useTextAnimation } from "../hooks/useTextAnimation";
 import {
   Footer,
@@ -29,27 +30,33 @@ export const Home = () => {
   const [index, setIndex] = useState(0);
   const activeRef = useRef(1);
   const welcomeTextRef = useRef();
+  const prefersReducedMotion = useReducedMotion();
 
   useTextAnimation(!loading, true);
 
-  useGSAP(() => {
-    const split = new SplitText(welcomeTextRef.current, { type: "chars" });
+  useGSAP(
+    () => {
+      if (!welcomeTextRef.current || prefersReducedMotion) return;
 
-    gsap.fromTo(
-      split.chars,
-      { opacity: 0 },
-      {
-        opacity: 1,
-        stagger: 0.09,
-        duration: 0.4,
-        ease: "power3.out",
-        delay: 2.5,
-        repeat: -1,
-        repeatDelay: 1,
-        yoyo: true,
-      },
-    );
-  }, []);
+      const split = new SplitText(welcomeTextRef.current, { type: "chars" });
+
+      gsap.fromTo(
+        split.chars,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          stagger: 0.09,
+          duration: 0.4,
+          ease: "power3.out",
+          delay: 2.5,
+          repeat: -1,
+          repeatDelay: 1,
+          yoyo: true,
+        },
+      );
+    },
+    { dependencies: [prefersReducedMotion], revertOnUpdate: true },
+  );
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -150,7 +157,7 @@ export const Home = () => {
           </div>
           <div className={styles.text}>
             <small>Anchal| e-Shop</small>
-            <h2 ref={welcomeTextRef}>WELCOME TO E-SHOP</h2>
+            <h1 ref={welcomeTextRef}>WELCOME TO E-SHOP</h1>
             <p>MILLION+ PRODUCTS</p>
             <Link to="/shop" className={`accent ${styles.shopNow}`}>
               SHOP NOW
@@ -170,18 +177,22 @@ export const Home = () => {
 
       <CategorySection />
 
-      {loading ? (
-        <div className={styles.products}>Loading...</div>
-      ) : (
+      <div role="status" className={loading ? styles.products : undefined}>
+        {loading ? "Loading products..." : ""}
+      </div>
+
+      {!loading && (
         <>
           <div className={styles.products}>
             <h2 className="animateText">Top Products</h2>
-            <Products products={products.slice(0, 5)}></Products>
+
+            <Products products={products.slice(0, 5)} />
           </div>
 
           <div className={styles.products}>
             <h2 className="animateText">Shop</h2>
-            <Products products={products}></Products>
+
+            <Products products={products} />
           </div>
         </>
       )}

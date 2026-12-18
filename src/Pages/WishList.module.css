@@ -5,9 +5,15 @@
   align-items: center;
   flex-direction: column;
 
-  h3 {
+  > p {
+    font-size: 1.17em;
+    font-weight: bold;
     color: var(--muted-color);
   }
+}
+
+.wishlistTitle {
+  font-size: 1.17em;
 }
 
 .Icon {

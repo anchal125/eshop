@@ -1,22 +1,49 @@
 import gsap from "gsap";
 import styles from "./CustomCursor.module.css";
-import { useEffect, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
+import { useMedia } from "react-use";
+import { useReducedMotion } from "../hooks/useReducedMotion.js";
 
 export const CustomCursor = () => {
   const cursorRef = useRef();
+  const prefersReducedMotion = useReducedMotion();
+  const hasFinePointer = useMedia("(hover: hover) and (pointer: fine)");
 
-  useEffect(() => {
-    const handleMove = (e) => {
-      gsap.to(cursorRef.current, {
-        x: e.x + 10,
-        y: e.y + 10,
-        duration: 1,
-        ease: "back.out",
+  const showCursor = hasFinePointer && !prefersReducedMotion;
+
+  useGSAP(
+    (_, contextSafe) => {
+      if (!showCursor) return;
+
+      const cursor = cursorRef.current;
+      if (!cursor) return;
+
+      const handleMove = contextSafe((e) => {
+        gsap.to(cursor, {
+          x: e.clientX + 10,
+          y: e.clientY + 10,
+          duration: 1,
+          ease: "back.out",
+          overwrite: "auto",
+        });
       });
-    };
-    window.addEventListener("mousemove", handleMove);
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, []);
 
-  return <div ref={cursorRef} className={styles.cursor}></div>;
+      window.addEventListener("mousemove", handleMove);
+
+      return () => {
+        window.removeEventListener("mousemove", handleMove);
+      };
+    },
+    {
+      dependencies: [showCursor],
+      revertOnUpdate: true,
+    },
+  );
+
+  if (!showCursor) return null;
+
+  return (
+    <div ref={cursorRef} aria-hidden="true" className={styles.cursor}></div>
+  );
 };

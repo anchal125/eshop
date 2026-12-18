@@ -1,4 +1,5 @@
 .stairsContainer {
+  display: none;
   height: 100dvh;
   z-index: 10000;
   position: fixed;

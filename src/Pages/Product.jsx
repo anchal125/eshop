@@ -41,7 +41,7 @@ export const Product = () => {
   }, [id, navigate]);
 
   if (loading) {
-    return <Loader />;
+    return <Loader message="Loading product details..." />;
   }
 
   if (!product) return null;
@@ -66,7 +66,7 @@ export const Product = () => {
           <img src={product.image} alt="" />
         </div>
         <div className={styles.right}>
-          <h2>{product.title}</h2>
+          <h1>{product.title}</h1>
           <div style={{ marginBottom: ".4rem" }} className={styles.rating}>
             {product.rating.rate} <span aria-hidden="true">⭐</span> |{" "}
             {product.rating.count} ratings

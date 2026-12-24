@@ -22,6 +22,27 @@ import {
   ScrollText,
 } from "../Components";
 
+const HeroPicture = ({ pictureRef, initialImage }) => (
+  <picture ref={pictureRef} className={styles.picture}>
+    <source
+      srcSet={initialImage?.avifLow}
+      type="image/avif"
+      media="(max-width: 640px)"
+    />
+    <source
+      srcSet={initialImage?.avifGood}
+      type="image/avif"
+      media="(max-width: 1920px)"
+    />
+    <img
+      fetchPriority={initialImage ? "high" : "auto"}
+      src={initialImage?.avifBest}
+      className={styles.image}
+      alt=""
+    />
+  </picture>
+);
+
 export const Home = () => {
   const { products, loading, error } = useGetProducts();
   const navigate = useNavigate();
@@ -68,11 +89,11 @@ export const Home = () => {
       const nextImg =
         activeRef.current === 1 ? img2Ref.current : img1Ref.current;
 
-      nextImg.querySelector("img").src = images[nextIndex].avifBest;
-
-      nextImg.querySelectorAll("source")[0].srcset = images[nextIndex].avifLow;
-
-      nextImg.querySelectorAll("source")[1].srcset = images[nextIndex].avifGood;
+      const [mobile, desktop] = nextImg.querySelectorAll("source");
+      const nextImage = images[nextIndex];
+      mobile.srcset = nextImage.avifLow;
+      desktop.srcset = nextImage.avifGood;
+      nextImg.querySelector("img").src = nextImage.avifBest;
 
       gsap.set(nextImg, { opacity: 0, scale: 1.1, x: "100%" });
 
@@ -124,34 +145,8 @@ export const Home = () => {
 
         <div className={styles.right}>
           <div className={styles.imageWrapper}>
-            <picture ref={img1Ref} className={styles.picture}>
-              <source
-                srcSet={images[0].avifLow}
-                type="image/avif"
-                media="(max-width:640px)"
-              />
-
-              <source
-                srcSet={images[0].avifGood}
-                type="image/avif"
-                media="(max-width:1920px)"
-              />
-
-              <source srcSet={images[0].avifBest} type="image/avif" />
-
-              <img
-                fetchPriority="high"
-                src={images[0].avifGood}
-                className={styles.image}
-                alt=""
-              />
-            </picture>
-
-            <picture ref={img2Ref} className={styles.picture}>
-              <source srcSet="" type="image/avif" />
-              <source srcSet="" type="image/avif" />
-              <img className={styles.image} alt="" />
-            </picture>
+            <HeroPicture pictureRef={img1Ref} initialImage={images[0]} />
+            <HeroPicture pictureRef={img2Ref} />
 
             <div className={styles.gradientOverlay}></div>
           </div>

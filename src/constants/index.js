@@ -1,4 +1,4 @@
-import men from "../assets/men.png";
+import men from "../assets/men.webp";
 import women from "../assets/women.png";
 import kid from "../assets/kid.png";
 

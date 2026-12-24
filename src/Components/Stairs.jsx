@@ -7,6 +7,7 @@ import { useReducedMotion } from "../hooks/useReducedMotion.js";
 
 export const Stairs = ({ children }) => {
   const { pathname } = useLocation();
+  const previousPathname = useRef(pathname);
   const prefersReducedMotion = useReducedMotion();
   const stairsContainerRef = useRef();
   const stairsRef = useRef();
@@ -14,7 +15,11 @@ export const Stairs = ({ children }) => {
 
   useGSAP(
     () => {
+      if (previousPathname.current === pathname) return;
+
+      previousPathname.current = pathname;
       if (prefersReducedMotion) return;
+
       const stairs = stairsRef.current.children;
       const page = pageRef.current;
       const container = stairsContainerRef.current;

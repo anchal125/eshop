@@ -1,5 +1,5 @@
 import styles from "./About.module.css";
-import about from "../assets/about.png";
+import about from "../assets/about.webp";
 import shopping from "../assets/shopping.mp4";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -47,7 +47,7 @@ export const About = () => {
         dicta nam exercitationem rem ea aut quod a incidunt rerum
       </p>
       <div className={styles.imgBox}>
-        <img src={about} alt="" />
+        <img src={about} alt="" width={1200} height={733} />
       </div>
     </div>
   );

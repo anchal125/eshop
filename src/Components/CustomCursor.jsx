@@ -13,21 +13,20 @@ export const CustomCursor = () => {
   const showCursor = hasFinePointer && !prefersReducedMotion;
 
   useGSAP(
-    (_, contextSafe) => {
+    () => {
       if (!showCursor) return;
 
       const cursor = cursorRef.current;
       if (!cursor) return;
 
-      const handleMove = contextSafe((e) => {
-        gsap.to(cursor, {
-          x: e.clientX + 10,
-          y: e.clientY + 10,
-          duration: 1,
-          ease: "back.out",
-          overwrite: "auto",
-        });
-      });
+      const options = { duration: 1, ease: "back.out" };
+      const xTo = gsap.quickTo(cursor, "x", options);
+      const yTo = gsap.quickTo(cursor, "y", options);
+
+      const handleMove = (e) => {
+        xTo(e.clientX + 10);
+        yTo(e.clientY + 10);
+      };
 
       window.addEventListener("mousemove", handleMove);
 

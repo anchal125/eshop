@@ -3,6 +3,7 @@ import productReducer from "./productSlice";
 import cartReducer from "./cartSlice";
 import wishListReducer from "./wishListSlice";
 import { subscribeToCartPersistence } from "./cartPersistence.js";
+import { subscribeToWishListPersistence } from "./wishListPersistence.js";
 
 export const store = configureStore({
   reducer: {
@@ -13,3 +14,4 @@ export const store = configureStore({
 });
 
 subscribeToCartPersistence(store);
+subscribeToWishListPersistence(store);

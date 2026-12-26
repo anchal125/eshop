@@ -1,45 +1,50 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-const defaultState = {
-  products: [],
-  totalItems: 0,
-};
+const isValidProduct = (item) =>
+  Number.isSafeInteger(item?.id) &&
+  item.id > 0 &&
+  typeof item.title === "string" &&
+  item.title.trim() !== "" &&
+  typeof item.category === "string" &&
+  item.category.trim() !== "" &&
+  Number.isFinite(item.price) &&
+  item.price >= 0;
 
 const getInitialState = () => {
   try {
-    const savedList = localStorage.getItem("wishList");
-    if (!savedList) return defaultState;
+    const saved = JSON.parse(localStorage.getItem("wishList"));
+    if (!Array.isArray(saved?.products)) return { products: [] };
 
-    const parsed = JSON.parse(savedList);
-    const products = parsed.products
+    const seen = new Set();
+    const products = saved.products.filter((item) => {
+      if (!isValidProduct(item) || seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
 
-    return {
-      products,
-      totalItems: products.length,
-    };
+    return { products };
   } catch {
-    return defaultState;
+    return { products: [] };
   }
 };
 
-const initialState = getInitialState();
-
 const wishListSlice = createSlice({
   name: "wishList",
-  initialState,
+  initialState: getInitialState(),
   reducers: {
     addToWishList(state, action) {
-      let newItem = action.payload;
-      if (!state.products.some((item) => item.id == newItem.id)) {
-        state.products.push(action.payload);
-        state.totalItems += 1;
-      }
+      const newItem = action.payload;
+      if (!isValidProduct(newItem)) return;
+      if (state.products.some((item) => item.id === newItem.id)) return;
+
+      state.products.push(newItem);
     },
 
     removeFromWishList(state, action) {
-      let removeItemId = action.payload;
-      state.products = state.products.filter((item) => item.id != removeItemId);
-      state.totalItems -= 1;
+      const index = state.products.findIndex((item) => item.id === action.payload);
+      if (index === -1) return;
+
+      state.products.splice(index, 1);
     },
   },
 });

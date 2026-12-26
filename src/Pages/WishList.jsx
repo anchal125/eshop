@@ -2,7 +2,10 @@ import { useDispatch, useSelector } from "react-redux";
 import styles from "./WishList.module.css";
 import { AddToCart } from "../redux/cartSlice";
 import { removeFromWishList } from "../redux/wishListSlice";
-import { useLocalStorageSync } from "../hooks/useLocalStorageSync";
+import {
+  selectWishListProducts,
+  selectWishListTotalItems,
+} from "../redux/wishListSelectors.js";
 import { BiSolidShoppingBags } from "react-icons/bi";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -19,9 +22,8 @@ export const WishList = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  let wishList = useSelector((state) => state.wishList);
-  useLocalStorageSync("wishList", wishList);
-  let { products, totalItems } = wishList;
+  const products = useSelector(selectWishListProducts);
+  const totalItems = useSelector(selectWishListTotalItems);
   const isEmpty = totalItems === 0;
 
   const handleQuickAdd = (item) => {

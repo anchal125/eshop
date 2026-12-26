@@ -7,8 +7,8 @@ gsap.registerPlugin(SplitText, ScrollTrigger);
 import { heroImages as images } from "../constants";
 import { categories } from "../constants";
 import styles from "./Home.module.css";
-import { useGetProducts } from "../hooks/useGetProducts";
-import { Link, useNavigate } from "react-router-dom";
+import { useGetProductsQuery } from "../services/productsApi.js";
+import { Link, Navigate } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { HiCursorClick } from "react-icons/hi";
 import { useGSAP } from "@gsap/react";
@@ -44,8 +44,10 @@ const HeroPicture = ({ pictureRef, initialImage }) => (
 );
 
 export const Home = () => {
-  const { products, loading, error } = useGetProducts();
-  const navigate = useNavigate();
+  const { data, isLoading: loading, isError } = useGetProductsQuery();
+
+  const products = data ?? [];
+  const error = isError && data === undefined;
   const img1Ref = useRef();
   const img2Ref = useRef();
   const [index, setIndex] = useState(0);
@@ -121,14 +123,8 @@ export const Home = () => {
     return () => clearInterval(interval);
   }, [index]);
 
-  useEffect(() => {
-    if (error) {
-      navigate("/error");
-    }
-  }, [error, navigate]);
-
   if (error) {
-    return null;
+    return <Navigate to="/error" replace />;
   }
 
   return (

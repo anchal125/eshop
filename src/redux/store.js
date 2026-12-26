@@ -1,15 +1,20 @@
 import { configureStore } from "@reduxjs/toolkit";
-import productReducer from "./productSlice";
+import { productsApi } from "../services/productsApi.js";
 import cartReducer from "./cartSlice";
 import wishListReducer from "./wishListSlice";
 import { subscribeToCartPersistence } from "./cartPersistence.js";
+import { subscribeToWishListPersistence } from "./wishListPersistence.js";
 
 export const store = configureStore({
   reducer: {
-    products: productReducer,
+    [productsApi.reducerPath]: productsApi.reducer,
     cart: cartReducer,
     wishList: wishListReducer,
   },
+
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(productsApi.middleware),
 });
 
 subscribeToCartPersistence(store);
+subscribeToWishListPersistence(store);

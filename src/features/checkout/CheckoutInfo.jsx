@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { Accordian } from "./Accordian";
-import { AccordianItem } from "./AccordianItem";
+import { Accordian } from "../../components/Accordian.jsx";
+import { AccordianItem } from "../../components/AccordianItem.jsx";
 import styles from "./CheckoutInfo.module.css";
-import { ModalContext } from "../Context/ModalContext";
+import { ModalContext } from "../../context/ModalContext";
 
 export const CheckoutInfo = ({
   shippingFormData,

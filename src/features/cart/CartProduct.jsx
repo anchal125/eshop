@@ -1,6 +1,6 @@
 import { useDispatch } from "react-redux";
-import { AddToCart, DecrementCount, RemoveFromCart } from "../redux/cartSlice";
-import styles from "../Pages/Cart.module.css";
+import { addToCart, decrementCount, removeFromCart } from "./cartSlice.js";
+import styles from "../../pages/Cart.module.css";
 import { toast } from "react-toastify";
 
 export const CartProduct = ({ item }) => {
@@ -22,14 +22,14 @@ export const CartProduct = ({ item }) => {
         <div className={styles.changeQuantity}>
           <button
             aria-label={`Increase quantity of ${itemLabel}`}
-            onClick={() => dispatch(AddToCart(item))}
+            onClick={() => dispatch(addToCart(item))}
           >
             <span aria-hidden="true">+</span>
           </button>
           <span style={{ textAlign: "center" }}>{item.count}</span>
           <button
             aria-label={`Decrease quantity of ${itemLabel}`}
-            onClick={() => dispatch(DecrementCount(item))}
+            onClick={() => dispatch(decrementCount(item))}
           >
             <span aria-hidden="true">-</span>
           </button>
@@ -41,7 +41,7 @@ export const CartProduct = ({ item }) => {
           aria-label={`remove ${itemLabel} from cart`}
           style={{ background: "transparent" }}
           onClick={() => {
-            dispatch(RemoveFromCart(item));
+            dispatch(removeFromCart(item));
             toast(`${itemLabel} removed from cart`);
           }}
         >

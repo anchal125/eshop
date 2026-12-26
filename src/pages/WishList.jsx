@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./WishList.module.css";
-import { AddToCart } from "../redux/cartSlice";
-import { removeFromWishList } from "../redux/wishListSlice";
+import { addToCart } from "../features/cart/cartSlice.js";
+import { removeFromWishList } from "../redux/wishListSlice.js";
 import {
   selectWishListProducts,
   selectWishListTotalItems,
@@ -14,7 +14,7 @@ import { toast } from "react-toastify";
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { getProductUrl, isClothingProduct } from "../utils/helpers.js";
-import { ProductCard } from "../Components";
+import { ProductCard } from "../components/index.js";
 
 export const WishList = () => {
   const containerRef = useRef(null);
@@ -32,7 +32,7 @@ export const WishList = () => {
       return;
     }
 
-    dispatch(AddToCart(item));
+    dispatch(addToCart(item));
     dispatch(removeFromWishList(item.id));
     toast(`${item.title} added to cart`);
   };

@@ -4,8 +4,7 @@ import ScrollTrigger from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
-import { heroImages as images } from "../constants";
-import { categories } from "../constants";
+import { HERO_IMAGES, CATEGORIES } from "../constants/index.js";
 import styles from "./Home.module.css";
 import { useGetProductsQuery } from "../services/productsApi.js";
 import { Link, Navigate } from "react-router-dom";
@@ -13,14 +12,14 @@ import { useEffect, useState, useRef } from "react";
 import { HiCursorClick } from "react-icons/hi";
 import { useGSAP } from "@gsap/react";
 import { useReducedMotion } from "../hooks/useReducedMotion.js";
-import { useTextAnimation } from "../hooks/useTextAnimation";
+import { useTextAnimation } from "../hooks/useTextAnimation.js";
 import {
   Footer,
   Products,
   InfoSection,
   CategorySection,
   ScrollText,
-} from "../Components";
+} from "../components/index.js";
 
 const HeroPicture = ({ pictureRef, initialImage }) => (
   <picture ref={pictureRef} className={styles.picture}>
@@ -83,7 +82,7 @@ export const Home = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const nextIndex = (index + 1) % images.length;
+      const nextIndex = (index + 1) % HERO_IMAGES.length;
 
       const currentImg =
         activeRef.current === 1 ? img1Ref.current : img2Ref.current;
@@ -92,7 +91,7 @@ export const Home = () => {
         activeRef.current === 1 ? img2Ref.current : img1Ref.current;
 
       const [mobile, desktop] = nextImg.querySelectorAll("source");
-      const nextImage = images[nextIndex];
+      const nextImage = HERO_IMAGES[nextIndex];
       mobile.srcset = nextImage.avifLow;
       desktop.srcset = nextImage.avifGood;
       nextImg.querySelector("img").src = nextImage.avifBest;
@@ -133,7 +132,7 @@ export const Home = () => {
         <div className={styles.left}>
           <p className="accent">SHOP BY CATEGORY</p>
           <ul>
-            {categories.map((item, index) => (
+            {CATEGORIES.map((item, index) => (
               <li key={index}>{item}</li>
             ))}
           </ul>
@@ -141,7 +140,7 @@ export const Home = () => {
 
         <div className={styles.right}>
           <div className={styles.imageWrapper}>
-            <HeroPicture pictureRef={img1Ref} initialImage={images[0]} />
+            <HeroPicture pictureRef={img1Ref} initialImage={HERO_IMAGES[0]} />
             <HeroPicture pictureRef={img2Ref} />
 
             <div className={styles.gradientOverlay}></div>

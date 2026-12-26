@@ -2,7 +2,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
-import { serviceCards } from "../constants";
+import { SERVICE_CARDS } from "../constants/index.js";
 import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import styles from "./InfoSection.module.css";
 
@@ -39,7 +39,7 @@ export const InfoSection = () => {
 
   return (
     <div ref={containerRef} className={`cards ${styles.cards}`}>
-      {serviceCards.map((item, index) => (
+      {SERVICE_CARDS.map((item, index) => (
         <div className={`card ${styles.card}`} key={index}>
           <span aria-hidden="true" style={{ fontSize: "2rem" }}>
             {item.icon}

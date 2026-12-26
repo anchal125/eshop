@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getCartItemKey } from "../utils/helpers.js";
-import { CLOTHING_SIZES } from "../constants/productConstants.js";
+import { getCartItemKey } from "../../utils/helpers.js";
+import { CLOTHING_SIZES } from "../../constants/productConstants.js";
 
 const defaultState = {
   products: [],
@@ -75,7 +75,7 @@ const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
-    AddToCart(state, action) {
+    addToCart(state, action) {
       const newItem = action.payload;
       const index = findCartItemIndex(state.products, newItem);
 
@@ -86,7 +86,7 @@ const cartSlice = createSlice({
       }
     },
 
-    RemoveFromCart(state, action) {
+    removeFromCart(state, action) {
       const index = findCartItemIndex(state.products, action.payload);
 
       if (index === -1) return;
@@ -94,7 +94,7 @@ const cartSlice = createSlice({
       state.products.splice(index, 1);
     },
 
-    DecrementCount(state, action) {
+    decrementCount(state, action) {
       const index = findCartItemIndex(state.products, action.payload);
 
       if (index === -1) return;
@@ -108,10 +108,10 @@ const cartSlice = createSlice({
       }
     },
 
-    ResetCart: () => defaultState,
+    resetCart: () => defaultState,
   },
 });
 
-export const { AddToCart, RemoveFromCart, DecrementCount, ResetCart } =
+export const { addToCart, removeFromCart, decrementCount, resetCart } =
   cartSlice.actions;
 export default cartSlice.reducer;

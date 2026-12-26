@@ -1,49 +1,49 @@
 import { Route, Routes } from "react-router-dom";
 import { useLocalStorageSync } from "./hooks/useLocalStorageSync";
-import { ShippingFormTemplate } from "./constants";
+import { SHIPPING_FORM_TEMPLATE } from "./constants";
 import { useContext, useState } from "react";
 import { Suspense, lazy } from "react";
-import { Error } from "./Pages/Error";
+import { Error } from "./pages/Error";
 import {
   Loader,
   Modal,
   Login,
-  ShippingForm,
   Header,
   CustomCursor,
   ErrorBoundary,
-} from "./Components";
-import { ModalContext } from "./Context/ModalContext";
+} from "./components";
+import { ShippingForm } from "./features/checkout/ShippingForm.jsx";
+import { ModalContext } from "./context/ModalContext";
 import { deriveAddress } from "./utils/helpers";
 
 const Home = lazy(() =>
-  import("./Pages/Home").then((module) => ({ default: module.Home })),
+  import("./pages/Home").then((module) => ({ default: module.Home })),
 );
 const Shop = lazy(() =>
-  import("./Pages/Shop").then((module) => ({ default: module.Shop })),
+  import("./pages/Shop").then((module) => ({ default: module.Shop })),
 );
 const Cart = lazy(() =>
-  import("./Pages/Cart").then((module) => ({ default: module.Cart })),
+  import("./pages/Cart").then((module) => ({ default: module.Cart })),
 );
 const WishList = lazy(() =>
-  import("./Pages/WishList").then((module) => ({ default: module.WishList })),
+  import("./pages/WishList").then((module) => ({ default: module.WishList })),
 );
 const Checkout = lazy(() =>
-  import("./Pages/Checkout").then((module) => ({ default: module.Checkout })),
+  import("./pages/Checkout").then((module) => ({ default: module.Checkout })),
 );
 const OrderSummary = lazy(() =>
-  import("./Pages/OrderSummary").then((module) => ({
+  import("./pages/OrderSummary").then((module) => ({
     default: module.OrderSummary,
   })),
 );
 const About = lazy(() =>
-  import("./Pages/About").then((module) => ({ default: module.About })),
+  import("./pages/About").then((module) => ({ default: module.About })),
 );
 const Product = lazy(() =>
-  import("./Pages/Product").then((module) => ({ default: module.Product })),
+  import("./pages/Product").then((module) => ({ default: module.Product })),
 );
 const NotFound = lazy(() =>
-  import("./Pages/NotFound").then((module) => ({ default: module.NotFound })),
+  import("./pages/NotFound").then((module) => ({ default: module.NotFound })),
 );
 
 function getStoredValue(key, fallback) {
@@ -58,7 +58,7 @@ function getStoredValue(key, fallback) {
 function App() {
   const [theme, setTheme] = useState(() => getStoredValue("theme", "light"));
   const [shippingFormData, setShippingFormData] = useState(() =>
-    getStoredValue("shippingFormData", ShippingFormTemplate),
+    getStoredValue("shippingFormData", SHIPPING_FORM_TEMPLATE),
   );
   const [input, setInput] = useState("");
   const shippingAddress = deriveAddress(shippingFormData);

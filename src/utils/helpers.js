@@ -18,14 +18,14 @@ export const deriveAddress = (shippingFormData) => {
   );
 };
 
-const shippingFeeSlabs = [
+const SHIPPING_FEE_SLABS = [
   { price: 100, fee: 0 },
   { price: 50, fee: 5 },
   { price: 0, fee: 10 },
 ];
 
 export const calculateShippingFee = (totalAmount) => {
-  for (let slab of shippingFeeSlabs) {
+  for (let slab of SHIPPING_FEE_SLABS) {
     if (totalAmount >= slab.price) {
       return slab.fee;
     }

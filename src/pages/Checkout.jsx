@@ -1,15 +1,15 @@
 import { useNavigate } from "react-router-dom";
-import { CheckoutInfo } from "../Components";
+import { CheckoutInfo } from "../features/checkout/CheckoutInfo.jsx";
 import styles from "./Checkout.module.css";
 import { toast } from "react-toastify";
-import { calculateShippingFee, getCartItemKey } from "../utils/helpers";
+import { calculateShippingFee, getCartItemKey } from "../utils/helpers.js";
 import { useState } from "react";
-import { ResetCart } from "../redux/cartSlice";
+import { resetCart } from "../features/cart/cartSlice.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
   selectCartProducts,
   selectCartSubtotal,
-} from "../redux/cartSelectors.js";
+} from "../features/cart/cartSelectors.js";
 
 export const Checkout = ({ shippingFormData, shippingAddress }) => {
   const dispatch = useDispatch();
@@ -44,7 +44,7 @@ export const Checkout = ({ shippingFormData, shippingAddress }) => {
       totalPrice: finalTotal,
     };
 
-    dispatch(ResetCart());
+    dispatch(resetCart());
 
     navigate("/order", {
       replace: true,

@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from "react";
 import styles from "../Components/Products.module.css";
-import { useGetProducts } from "../hooks/useGetProducts";
 import { Loader, Products } from "../Components";
-import { useNavigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { useTextAnimation } from "../hooks/useTextAnimation";
+import { useGetProductsQuery } from "../services/productsApi";
 
 export const Shop = ({ input }) => {
-  const { products, loading, error } = useGetProducts();
-  const navigate = useNavigate();
+  const { data, isLoading: loading, isError } = useGetProductsQuery();
+
+  const products = data ?? [];
+  const error = isError && data === undefined;
 
   useTextAnimation(!loading);
 
@@ -17,14 +18,8 @@ export const Shop = ({ input }) => {
       )
     : products;
 
-  useEffect(() => {
-    if (error) {
-      navigate("/error");
-    }
-  }, [error, navigate]);
-
   if (error) {
-    return null;
+    return <Navigate to="/error" replace />;
   }
 
   return (
@@ -49,8 +44,7 @@ export const Shop = ({ input }) => {
                 textAlign: "center",
               }}
             >
-              {" "}
-              Sorry 😔 we could not find any matching results.{" "}
+              Sorry 😔 we could not find any matching results.
             </big>
           )}
         </>

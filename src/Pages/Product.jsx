@@ -2,8 +2,8 @@ import styles from "./Product.module.css";
 import { useDispatch } from "react-redux";
 import { AddToCart } from "../redux/cartSlice";
 import { HiMiniShoppingCart } from "react-icons/hi2";
-import { useEffect, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Navigate, useParams, useSearchParams } from "react-router-dom";
+import { useGetProductByIdQuery } from "../services/productsApi.js";
 import { Loader } from "../Components";
 import { toast } from "react-toastify";
 import { CLOTHING_SIZES } from "../constants/productConstants";
@@ -14,37 +14,20 @@ export const Product = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedSize = searchParams.get("size") || "";
   const { id } = useParams();
-  const navigate = useNavigate();
-  const [loading, setLoading] = useState(true);
-  const [product, setProduct] = useState();
+  const { currentData: product, isFetching } = useGetProductByIdQuery(id);
 
   const handleSizeSelect = (size) => {
     setSearchParams({ size });
   };
 
-  useEffect(() => {
-    const fetchProduct = async () => {
-      try {
-        let response = await fetch(`https://fakestoreapi.com/products/${id}`);
-        if (!response.ok) {
-          throw new Error("error");
-        }
-        response = await response.json();
-        setProduct(response);
-      } catch (error) {
-        navigate("/error");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchProduct();
-  }, [id, navigate]);
-
-  if (loading) {
+  if (isFetching && !product) {
     return <Loader message="Loading product details..." />;
   }
 
-  if (!product) return null;
+  if (!product) {
+    return <Navigate to="/error" replace />;
+  }
+
   const isClothing = isClothingProduct(product);
 
   const handleAddToCart = () => {

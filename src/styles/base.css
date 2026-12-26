@@ -4,33 +4,6 @@
   box-sizing: border-box;
 }
 
-:root {
-  --text-color: black;
-  --on-accent-color: white;
-  --muted-color: rgb(98, 96, 96);
-  --accent-color: #9f01f4;
-  --background-color: rgb(255, 255, 255);
-  --accent-background: #9f01f4;
-  --surface-muted-bg: rgb(229, 227, 227);
-  --footer-background: rgb(17, 20, 27);
-  --shadow-color: rgb(154, 152, 152);
-  --input-padding-sm: 0.3rem;
-  --bulletColor: orange;
-}
-
-[data-theme="dark"] {
-  --text-color: white;
-  --on-accent-color: black;
-  --muted-color: rgb(147, 143, 143);
-  --accent-color: #65e2fb;
-  --background-color: rgb(20, 20, 20);
-  --surface-muted-bg: rgb(68, 66, 66);
-  --accent-background: #65e2fb;
-  --footer-background: #acb1b9;
-  --shadow-color: rgb(64, 63, 63);
-  --bulletColor: rgb(46, 172, 235);
-}
-
 .app {
   overflow: hidden;
   overflow-wrap: break-word;

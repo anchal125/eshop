@@ -1,16 +1,16 @@
 import styles from "./Cart.module.css";
-import { CartProduct } from "../Components";
+import { CartProduct } from "../features/cart/CartProduct.jsx";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useContext } from "react";
-import { ModalContext } from "../Context/ModalContext";
+import { ModalContext } from "../context/ModalContext.jsx";
 import { calculateShippingFee, getCartItemKey } from "../utils/helpers.js";
 import {
   selectCartProducts,
   selectCartLineCount,
   selectCartTotalUnits,
   selectCartSubtotal,
-} from "../redux/cartSelectors.js";
+} from "../features/cart/cartSelectors.js";
 import { useSelector } from "react-redux";
 
 export const Cart = ({ shippingAddress }) => {

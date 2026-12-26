@@ -1,13 +1,13 @@
 import styles from "./Product.module.css";
 import { useDispatch } from "react-redux";
-import { AddToCart } from "../redux/cartSlice";
+import { addToCart } from "../features/cart/cartSlice.js";
 import { HiMiniShoppingCart } from "react-icons/hi2";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
 import { useGetProductByIdQuery } from "../services/productsApi.js";
-import { Loader } from "../Components";
+import { Loader } from "../components/index.js";
 import { toast } from "react-toastify";
-import { CLOTHING_SIZES } from "../constants/productConstants";
-import { isClothingProduct } from "../utils/helpers";
+import { CLOTHING_SIZES } from "../constants/productConstants.js";
+import { isClothingProduct } from "../utils/helpers.js";
 
 export const Product = () => {
   const dispatch = useDispatch();
@@ -38,7 +38,7 @@ export const Product = () => {
 
     const cartItem = isClothing ? { ...product, size: selectedSize } : product;
 
-    dispatch(AddToCart(cartItem));
+    dispatch(addToCart(cartItem));
     toast(`${product.title} added to cart`);
   };
 

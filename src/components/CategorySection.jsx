@@ -1,4 +1,4 @@
-import { genderCategories } from "../constants";
+import { GENDER_CATEGORIES } from "../constants/index.js";
 import styles from "./CategorySection.module.css";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -72,7 +72,7 @@ export const CategorySection = () => {
 
   return (
     <div ref={containerRef} className={`cards ${styles.cards}`}>
-      {genderCategories.map((item, index) => (
+      {GENDER_CATEGORIES.map((item, index) => (
         <div className={`card ${styles.card}`} key={index}>
           <img loading="lazy" src={item.image} alt="" />
           <div className={styles.text}>

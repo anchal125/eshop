@@ -5,8 +5,8 @@ import { useSelector } from "react-redux";
 import { useContext } from "react";
 
 import styles from "./Header.module.css";
-import { ModalContext } from "../Context/ModalContext";
-import { selectCartTotalUnits } from "../redux/cartSelectors";
+import { ModalContext } from "../context/ModalContext";
+import { selectCartTotalUnits } from "../features/cart/cartSelectors.js";
 
 export const Header = ({ input, setInput, name, theme, setTheme }) => {
   const navigate = useNavigate();

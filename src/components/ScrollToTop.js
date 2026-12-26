@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { ModalContext } from "../Context/ModalContext";
+import { ModalContext } from "../context/ModalContext";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();

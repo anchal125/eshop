@@ -1,5 +1,5 @@
-import styles from "../Components/Products.module.css";
-import { Loader, Products } from "../Components";
+import styles from "../components/Products.module.css";
+import { Loader, Products } from "../components";
 import { Navigate } from "react-router-dom";
 import { useTextAnimation } from "../hooks/useTextAnimation";
 import { useGetProductsQuery } from "../services/productsApi";

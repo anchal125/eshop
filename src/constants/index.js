@@ -2,7 +2,7 @@ import men from "../assets/men.webp";
 import women from "../assets/women.png";
 import kid from "../assets/kid.png";
 
-export const categories = [
+export const CATEGORIES = [
   "Electronics",
   "Fashion",
   "Home & Kitchen",
@@ -11,7 +11,7 @@ export const categories = [
   "Automotive",
 ];
 
-export const serviceCards = [
+export const SERVICE_CARDS = [
   {
     icon: "🚚",
     title: "Free Shipping",
@@ -39,7 +39,7 @@ export const serviceCards = [
   },
 ];
 
-export const genderCategories = [
+export const GENDER_CATEGORIES = [
   {
     name: "Men",
     image: men,
@@ -54,7 +54,7 @@ export const genderCategories = [
   },
 ];
 
-export const ShippingFormTemplate = {
+export const SHIPPING_FORM_TEMPLATE = {
   email: {
     id: "email",
     label: "Email Address",
@@ -145,7 +145,7 @@ export const ShippingFormTemplate = {
   },
 };
 
-export const heroImages = [
+export const HERO_IMAGES = [
   {
     avifLow:
       "https://res.cloudinary.com/dbnfaajnx/image/upload/q_auto:low/v1781565997/shopping1_plnjwz.avif",

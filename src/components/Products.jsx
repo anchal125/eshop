@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import styles from "./Products.module.css";
-import { AddToCart } from "../redux/cartSlice";
-import { addToWishList } from "../redux/wishListSlice";
+import { addToCart } from "../features/cart/cartSlice.js";
+import { addToWishList } from "../redux/wishListSlice.js";
 import { useDispatch } from "react-redux";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,7 +11,7 @@ import { toast } from "react-toastify";
 import { getProductUrl, isClothingProduct } from "../utils/helpers.js";
 import { useNavigate } from "react-router-dom";
 
-import { ProductCard } from "./ProductCard";
+import { ProductCard } from "./ProductCard.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,7 +27,7 @@ export const Products = ({ products }) => {
       return;
     }
 
-    dispatch(AddToCart(item));
+    dispatch(addToCart(item));
     toast(`${item.title} added to cart`);
   };
 

@@ -1,9 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { productsApi } from "../services/productsApi.js";
 import cartReducer from "../features/cart/cartSlice.js";
-import wishListReducer from "./wishListSlice";
+import wishListReducer from "../features/wishlist/wishListSlice.js";
 import { subscribeToCartPersistence } from "../features/cart/cartPersistence.js";
-import { subscribeToWishListPersistence } from "./wishListPersistence.js";
+import { subscribeToWishListPersistence } from "../features/wishlist/wishListPersistence.js";
 
 export const store = configureStore({
   reducer: {

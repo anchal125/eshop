@@ -2,8 +2,7 @@ import styles from "./Cart.module.css";
 import { CartProduct } from "../features/cart/CartProduct.jsx";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useContext } from "react";
-import { ModalContext } from "../context/ModalContext.jsx";
+import { useModal } from "../context/modal/useModal.js";
 import { calculateShippingFee, getCartItemKey } from "../utils/helpers.js";
 import {
   selectCartProducts,
@@ -19,7 +18,7 @@ export const Cart = ({ shippingAddress }) => {
   const totalUnits = useSelector(selectCartTotalUnits);
   const subtotal = useSelector(selectCartSubtotal);
   const navigate = useNavigate();
-  const { setModalOpen } = useContext(ModalContext);
+  const { setModalOpen } = useModal();
 
   const shippingFee = calculateShippingFee(subtotal);
   const finalTotal = subtotal + shippingFee;

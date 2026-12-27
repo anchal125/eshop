@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { checkShippingFormData } from "../../utils/checker";
-import { useContext } from "react";
-import { ModalContext } from "../../context/ModalContext";
+import { useModal } from "../../context/modal/useModal.js";
 import styles from "./ShippingForm.module.css";
 import { ErrorMessage } from "../../components/ErrorMessage.jsx";
 
 export const ShippingForm = ({ setShippingFormData, shippingFormData }) => {
   const [formData, setFormData] = useState(shippingFormData);
-  const { setModalOpen } = useContext(ModalContext);
+  const { setModalOpen } = useModal();
 
   const handleChange = (e) => {
     setFormData({

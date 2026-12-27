@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getCartItemKey } from "../../utils/helpers.js";
+import { getCartItemKey, isClothingProduct } from "../../utils/helpers.js";
 import { CLOTHING_SIZES } from "../../constants/productConstants.js";
 
 const defaultState = {
@@ -76,14 +76,21 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addToCart(state, action) {
-      const newItem = action.payload;
+      const newItem = { ...action.payload, count: 1 };
+      if (!isValidCartItem(newItem)) return;
+      if (newItem.category != null && typeof newItem.category !== "string") return;
+
       const index = findCartItemIndex(state.products, newItem);
 
       if (index !== -1) {
-        state.products[index].count += 1;
-      } else {
-        state.products.push({ ...newItem, count: 1 });
+        const item = state.products[index];
+        if (item.count < Number.MAX_SAFE_INTEGER) item.count += 1;
+        return;
       }
+
+      // Existing carts may contain clothing from before size selection.
+      if (newItem.category && isClothingProduct(newItem) && !newItem.size) return;
+      state.products.push(newItem);
     },
 
     removeFromCart(state, action) {

@@ -12,13 +12,13 @@ export const checkPassword = (password) => {
   return { valid: true, error: "" };
 };
 
-export const checkShippingFormData = (formData, setFormData) => {
+export const checkShippingFormData = (formData) => {
   let valid = true;
-  const updated = { ...formData };
+  const fields = {};
 
-  Object.values(updated).forEach((field) => {
-    field.error = "";
-    field.value = field.value.trim();
+  Object.entries(formData).forEach(([key, original]) => {
+    const field = { ...original, value: original.value.trim(), error: "" };
+    fields[key] = field;
 
     if (field.value == "") {
       field.error = `${field.label} can not be empty`;
@@ -68,6 +68,5 @@ export const checkShippingFormData = (formData, setFormData) => {
     }
   });
 
-  setFormData(updated);
-  return valid;
+  return { valid, fields };
 };

@@ -2,15 +2,14 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { FaSearch, FaShoppingCart, FaHeart } from "react-icons/fa";
 import { MdLightMode, MdDarkMode } from "react-icons/md";
 import { useSelector } from "react-redux";
-import { useContext } from "react";
 
 import styles from "./Header.module.css";
-import { ModalContext } from "../context/ModalContext";
+import { useModal } from "../context/modal/useModal.js";
 import { selectCartTotalUnits } from "../features/cart/cartSelectors.js";
 
 export const Header = ({ input, setInput, name, theme, setTheme }) => {
   const navigate = useNavigate();
-  const { setModalOpen } = useContext(ModalContext);
+  const { setModalOpen } = useModal();
   const totalUnits = useSelector(selectCartTotalUnits);
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");

@@ -1,15 +1,14 @@
-import { useContext } from "react";
 import { Accordian } from "../../components/Accordian.jsx";
 import { AccordianItem } from "../../components/AccordianItem.jsx";
 import styles from "./CheckoutInfo.module.css";
-import { ModalContext } from "../../context/ModalContext";
+import { useModal } from "../../context/modal/useModal.js";
 
 export const CheckoutInfo = ({
   shippingFormData,
   setPaymentMethod,
   paymentMethod,
 }) => {
-  const { setModalOpen } = useContext(ModalContext);
+  const { setModalOpen } = useModal();
 
   return (
     <>

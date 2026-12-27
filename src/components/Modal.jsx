@@ -58,7 +58,7 @@ export const Modal = ({
       restoreOutsideAccess();
       previouslyFocused?.focus();
     };
-  }, []);
+  }, [closeModal]);
 
   return createPortal(
     <div id="modal" className={styles.modalOverlay}>

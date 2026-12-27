@@ -1,8 +1,8 @@
-import { useContext, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./Login.module.css";
 import { checkPassword } from "../utils/checker";
 import { toast } from "react-toastify";
-import { ModalContext } from "../context/ModalContext";
+import { useModal } from "../context/modal/useModal.js";
 import { ErrorMessage } from "./ErrorMessage";
 
 export const Login = ({ setName }) => {
@@ -10,7 +10,7 @@ export const Login = ({ setName }) => {
   const nameRef = useRef();
   const passwordRef = useRef();
   const [passwordError, setPasswordError] = useState("");
-  const { setModalOpen } = useContext(ModalContext);
+  const { setModalOpen } = useModal();
 
   const handleSubmit = (e) => {
     e.preventDefault();

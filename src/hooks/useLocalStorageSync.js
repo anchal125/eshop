@@ -5,7 +5,7 @@ export const useLocalStorageSync = (key, value) => {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {
-      // console.error(`Failed to sync "${key}" to localStorage:`, error);
+      console.error(`Failed to sync "${key}" to localStorage:`, error);
     }
   }, [key, value]);
 };

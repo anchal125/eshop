@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import { useLocalStorageSync } from "./hooks/useLocalStorageSync";
 import { SHIPPING_FORM_TEMPLATE } from "./constants";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { Suspense, lazy } from "react";
 import { Error } from "./pages/Error";
 import {
@@ -13,7 +13,7 @@ import {
   ErrorBoundary,
 } from "./components";
 import { ShippingForm } from "./features/checkout/ShippingForm.jsx";
-import { ModalContext } from "./context/ModalContext";
+import { useModal } from "./context/modal/useModal.js";
 import { deriveAddress } from "./utils/helpers";
 
 const Home = lazy(() =>
@@ -63,7 +63,7 @@ function App() {
   const [input, setInput] = useState("");
   const shippingAddress = deriveAddress(shippingFormData);
   const [name, setName] = useState("");
-  const { modalOpen, closeModal } = useContext(ModalContext);
+  const { modalOpen, closeModal } = useModal();
 
   useLocalStorageSync("shippingFormData", shippingFormData);
   useLocalStorageSync("theme", theme);

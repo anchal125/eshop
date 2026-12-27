@@ -9,7 +9,7 @@ import { selectCartTotalUnits } from "../features/cart/cartSelectors.js";
 
 export const Header = ({ input, setInput, name, theme, setTheme }) => {
   const navigate = useNavigate();
-  const { setModalOpen } = useModal();
+  const { openModal } = useModal();
   const totalUnits = useSelector(selectCartTotalUnits);
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
@@ -97,7 +97,7 @@ export const Header = ({ input, setInput, name, theme, setTheme }) => {
           ) : (
             <button
               type="button"
-              onClick={() => setModalOpen("login")}
+              onClick={() => openModal("login")}
               style={{ cursor: "pointer" }}
             >
               Login | Register

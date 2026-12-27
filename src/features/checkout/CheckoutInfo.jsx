@@ -8,14 +8,14 @@ export const CheckoutInfo = ({
   setPaymentMethod,
   paymentMethod,
 }) => {
-  const { setModalOpen } = useModal();
+  const { openModal } = useModal();
 
   return (
     <>
       <button
         type="button"
         onClick={() => {
-          setModalOpen("shipping");
+          openModal("shipping");
         }}
         style={{ background: "transparent", color: "var(--accent-color)" }}
       >

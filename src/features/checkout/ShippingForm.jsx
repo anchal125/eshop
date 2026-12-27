@@ -6,7 +6,7 @@ import { ErrorMessage } from "../../components/ErrorMessage.jsx";
 
 export const ShippingForm = ({ setShippingFormData, shippingFormData }) => {
   const [formData, setFormData] = useState(shippingFormData);
-  const { setModalOpen } = useModal();
+  const { closeModal } = useModal();
 
   const handleChange = (e) => {
     setFormData({
@@ -24,7 +24,7 @@ export const ShippingForm = ({ setShippingFormData, shippingFormData }) => {
     }
 
     setShippingFormData(fields);
-    setModalOpen(false);
+    closeModal();
   };
 
   return (

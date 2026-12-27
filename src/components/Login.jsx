@@ -10,7 +10,7 @@ export const Login = ({ setName }) => {
   const nameRef = useRef();
   const passwordRef = useRef();
   const [passwordError, setPasswordError] = useState("");
-  const { setModalOpen } = useModal();
+  const { closeModal } = useModal();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -22,7 +22,7 @@ export const Login = ({ setName }) => {
     }
 
     toast.success("login succesful");
-    setModalOpen(false);
+    closeModal();
 
     if (!isLoginMode) {
       setName(nameRef.current.value.split(" ")[0].slice(0, 10));

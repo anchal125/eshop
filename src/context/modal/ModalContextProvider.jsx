@@ -2,15 +2,19 @@ import { useCallback, useState } from "react";
 import { ModalContext } from "./ModalContext.js";
 
 export const ModalContextProvider = ({ children }) => {
-  const [modalOpen, setModalOpen] = useState(null);
+  const [activeModal, setActiveModal] = useState(null);
+
+  const openModal = useCallback((modal) => {
+    setActiveModal(modal);
+  }, []);
 
   const closeModal = useCallback(() => {
-    setModalOpen(null);
+    setActiveModal(null);
   }, []);
 
   const contextValue = {
-    modalOpen,
-    setModalOpen,
+    activeModal,
+    openModal,
     closeModal,
   };
 

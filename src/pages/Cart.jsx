@@ -18,7 +18,7 @@ export const Cart = ({ shippingAddress }) => {
   const totalUnits = useSelector(selectCartTotalUnits);
   const subtotal = useSelector(selectCartSubtotal);
   const navigate = useNavigate();
-  const { setModalOpen } = useModal();
+  const { openModal } = useModal();
 
   const shippingFee = calculateShippingFee(subtotal);
   const finalTotal = subtotal + shippingFee;
@@ -26,7 +26,7 @@ export const Cart = ({ shippingAddress }) => {
   const isCartEmpty = lineCount === 0;
 
   const toCheckout = () => {
-    setModalOpen("shipping");
+    openModal("shipping");
     navigate("/checkout");
     setTimeout(() => {
       toast.info("Fill your details to proceed");
@@ -73,7 +73,7 @@ export const Cart = ({ shippingAddress }) => {
             </p>
             <button
               onClick={() => {
-                setModalOpen("shipping");
+                openModal("shipping");
               }}
               style={{
                 background: "transparent",

@@ -63,7 +63,7 @@ function App() {
   const [input, setInput] = useState("");
   const shippingAddress = deriveAddress(shippingFormData);
   const [name, setName] = useState("");
-  const { modalOpen, closeModal } = useModal();
+  const { activeModal, closeModal } = useModal();
 
   useLocalStorageSync("shippingFormData", shippingFormData);
   useLocalStorageSync("theme", theme);
@@ -75,22 +75,22 @@ function App() {
       </a>
       <CustomCursor />
 
-      {modalOpen && (
+      {activeModal && (
         <Modal
           labelledBy={
-            modalOpen === "login" ? "login-modal-title" : "shipping-modal-title"
+            activeModal === "login" ? "login-modal-title" : "shipping-modal-title"
           }
           closeModal={closeModal}
-          className={`${modalOpen}Modal`}
+          className={`${activeModal}Modal`}
         >
-          {modalOpen === "shipping" && (
+          {activeModal === "shipping" && (
             <ShippingForm
               shippingFormData={shippingFormData}
               setShippingFormData={setShippingFormData}
             />
           )}
 
-          {modalOpen === "login" && <Login setName={setName} />}
+          {activeModal === "login" && <Login setName={setName} />}
         </Modal>
       )}
 

@@ -4,7 +4,7 @@ import { useModal } from "../context/modal/useModal.js";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
-  const { modalOpen } = useModal();
+  const { activeModal } = useModal();
 
   const previousPathname = useRef(pathname);
 
@@ -15,14 +15,14 @@ const ScrollToTop = () => {
   useEffect(() => {
     if (previousPathname.current === pathname) return;
 
-    if (modalOpen) return;
+    if (activeModal) return;
 
     previousPathname.current = pathname;
 
     const mainContent = document.getElementById("main-content");
 
     mainContent?.focus({ preventScroll: true });
-  }, [pathname, modalOpen]);
+  }, [pathname, activeModal]);
 
   return null;
 };

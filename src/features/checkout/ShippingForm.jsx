@@ -18,11 +18,13 @@ export const ShippingForm = ({ setShippingFormData, shippingFormData }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!checkShippingFormData(formData, setFormData)) return;
-    const data = Object.fromEntries(
-      Object.values(formData).map((item) => [item.label, item.value]),
-    );
-    setShippingFormData(formData);
+    const { valid, fields } = checkShippingFormData(formData);
+    if (!valid) {
+      setFormData(fields);
+      return;
+    }
+
+    setShippingFormData(fields);
     setModalOpen(false);
   };
 

@@ -1,11 +1,11 @@
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./WishList.module.css";
 import { addToCart } from "../features/cart/cartSlice.js";
-import { removeFromWishList } from "../redux/wishListSlice.js";
+import { removeFromWishList } from "../features/wishlist/wishListSlice.js";
 import {
   selectWishListProducts,
   selectWishListTotalItems,
-} from "../redux/wishListSelectors.js";
+} from "../features/wishlist/wishListSelectors.js";
 import { BiSolidShoppingBags } from "react-icons/bi";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";

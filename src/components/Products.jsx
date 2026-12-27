@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import styles from "./Products.module.css";
 import { addToCart } from "../features/cart/cartSlice.js";
-import { addToWishList } from "../redux/wishListSlice.js";
+import { addToWishList } from "../features/wishlist/wishListSlice.js";
 import { useDispatch } from "react-redux";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";

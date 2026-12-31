@@ -12,30 +12,25 @@
       name="keywords"
       content="ecommerce, React app, shopping cart, online store, frontend project"
     />
-    <link
-      rel="preload"
-      as="image"
-      href="https://res.cloudinary.com/dbnfaajnx/image/upload/q_auto:low/v1781565997/shopping1_plnjwz.avif"
-      media="(max-width: 640px)"
-      type="image/avif"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="https://res.cloudinary.com/dbnfaajnx/image/upload/q_auto:good/v1781565997/shopping1_plnjwz.avif"
-      media="(640px < width <= 1920px)"
-      type="image/avif"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="https://res.cloudinary.com/dbnfaajnx/image/upload/q_auto:best/v1781565997/shopping1_plnjwz.avif"
-      media="(width > 1920px)"
-      type="image/avif"
-      fetchpriority="high"
-    />
+    <script>
+      if (window.location.pathname === "/") {
+        // Match the first slide's <picture> sources in Home.jsx.
+        let quality = "best";
+        if (window.matchMedia("(max-width: 640px)").matches) {
+          quality = "low";
+        } else if (window.matchMedia("(max-width: 1920px)").matches) {
+          quality = "good";
+        }
+
+        const preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "image";
+        preload.type = "image/avif";
+        preload.fetchPriority = "high";
+        preload.href = `https://res.cloudinary.com/dbnfaajnx/image/upload/q_auto:${quality}/v1781565997/shopping1_plnjwz.avif`;
+        document.head.appendChild(preload);
+      }
+    </script>
     <title>EShop</title>
   </head>
   <body>

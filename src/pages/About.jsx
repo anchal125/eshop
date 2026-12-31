@@ -40,11 +40,15 @@ export const About = () => {
         About Us
       </h1>
       <p>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum, numquam
-        accusamus, mollitia consectetur beatae veniam et odit omnis nobis amet,
-        dicta nam exercitationem rem ea aut quod a incidunt rerum. Cum, numquam
-        accusamus, mollitia consectetur beatae veniam et odit omnis nobis amet,
-        dicta nam exercitationem rem ea aut quod a incidunt rerum
+        Welcome to eShop, a place to discover everyday essentials, explore new
+        styles, and find products that fit your lifestyle. From clothing and
+        jewellery to electronics, we bring a variety of products together in one
+        place.
+      </p>
+      <p>
+        We believe shopping should be simple and enjoyable. Explore categories,
+        compare prices, save your favourites, and shop at your own pace with an
+        experience designed for every screen.
       </p>
       <div className={styles.imgBox}>
         <img src={about} alt="" width={1200} height={733} />

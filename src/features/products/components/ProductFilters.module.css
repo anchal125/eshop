@@ -70,3 +70,32 @@
     color: var(--on-accent-color);
   }
 }
+
+@media (max-width: 640px) {
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters > .filterGroup {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .priceForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .filterGroup {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .filters :is(select, input, button) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 1rem;
+  }
+}

@@ -1,21 +1,21 @@
 import { useRef } from "react";
 import styles from "./Products.module.css";
-import { addToCart } from "../features/cart/cartSlice.js";
-import { addToWishList } from "../features/wishlist/wishListSlice.js";
+import { addToCart } from "../../cart/cartSlice.js";
+import { addToWishList } from "../../wishlist/wishListSlice.js";
 import { useDispatch } from "react-redux";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useReducedMotion } from "../hooks/useReducedMotion.js";
+import { useReducedMotion } from "../../../hooks/useReducedMotion.js";
 import { toast } from "react-toastify";
-import { getProductUrl, isClothingProduct } from "../utils/helpers.js";
+import { getProductUrl, isClothingProduct } from "../utils/productHelpers.js";
 import { useNavigate } from "react-router-dom";
 
 import { ProductCard } from "./ProductCard.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const Products = ({ products }) => {
+export const Products = ({ products, animate = true }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const containerRef = useRef();
@@ -33,7 +33,7 @@ export const Products = ({ products }) => {
 
   useGSAP(
     () => {
-      if (prefersReducedMotion) return;
+      if (!animate || prefersReducedMotion) return;
 
       gsap.utils.toArray(".card").forEach((card) => {
         gsap.from(card, {
@@ -46,7 +46,7 @@ export const Products = ({ products }) => {
     },
     {
       scope: containerRef,
-      dependencies: [prefersReducedMotion],
+      dependencies: [animate, prefersReducedMotion],
       revertOnUpdate: true,
     },
   );

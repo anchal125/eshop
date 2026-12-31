@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { productsApi } from "../services/productsApi.js";
+import { productsApi } from "../features/products/productsApi.js";
 import cartReducer from "../features/cart/cartSlice.js";
 import wishListReducer from "../features/wishlist/wishListSlice.js";
 import { subscribeToCartPersistence } from "../features/cart/cartPersistence.js";

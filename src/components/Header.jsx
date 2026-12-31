@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { FaSearch, FaShoppingCart, FaHeart } from "react-icons/fa";
 import { MdLightMode, MdDarkMode } from "react-icons/md";
 import { useSelector } from "react-redux";
@@ -9,6 +9,7 @@ import { selectCartTotalUnits } from "../features/cart/cartSelectors.js";
 
 export const Header = ({ input, setInput, name, theme, setTheme }) => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { openModal } = useModal();
   const totalUnits = useSelector(selectCartTotalUnits);
   const toggleTheme = () => {
@@ -16,7 +17,9 @@ export const Header = ({ input, setInput, name, theme, setTheme }) => {
   };
 
   const handleSearch = () => {
-    navigate("/shop");
+    if (pathname !== "/shop") {
+      navigate("/shop");
+    }
   };
 
   return (

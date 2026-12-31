@@ -3,11 +3,11 @@ import { useDispatch } from "react-redux";
 import { addToCart } from "../features/cart/cartSlice.js";
 import { HiMiniShoppingCart } from "react-icons/hi2";
 import { Navigate, useParams, useSearchParams } from "react-router-dom";
-import { useGetProductByIdQuery } from "../services/productsApi.js";
+import { useGetProductByIdQuery } from "../features/products/productsApi.js";
 import { Loader } from "../components/index.js";
 import { toast } from "react-toastify";
-import { CLOTHING_SIZES } from "../constants/productConstants.js";
-import { isClothingProduct } from "../utils/helpers.js";
+import { CLOTHING_SIZES } from "../features/products/constants/productConstants.js";
+import { isClothingProduct } from "../features/products/utils/productHelpers.js";
 
 export const Product = () => {
   const dispatch = useDispatch();

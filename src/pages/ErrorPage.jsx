@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import shared from "./StatusPage.module.css";
-import styles from "./Error.module.css";
+import styles from "./ErrorPage.module.css";
 
-export const Error = () => {
+export const ErrorPage = () => {
   return (
     <div className={shared.page}>
       <div className={shared.content}>

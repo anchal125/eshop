@@ -1,0 +1,72 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1.5rem 1rem;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  label {
+    font-weight: 500;
+  }
+
+  select {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--muted-color);
+    border-radius: 0.4rem;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    text-transform: capitalize;
+    font: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.priceForm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  input {
+    width: 6rem;
+    padding: 0.5rem;
+    border: 1px solid var(--muted-color);
+    border-radius: 0.4rem;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font: inherit;
+  }
+
+  button {
+    border-radius: 0.4rem;
+    padding: 0.5rem 1rem;
+    font: inherit;
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.clearButton {
+  background-color: transparent;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+
+  &:hover {
+    background-color: var(--accent-background);
+    color: var(--on-accent-color);
+  }
+}

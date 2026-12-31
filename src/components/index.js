@@ -6,10 +6,8 @@ import { ScrollText } from "./ScrollText";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { Modal } from "./Modal";
-import { ProductCard } from "./ProductCard";
 import { CategorySection } from "./CategorySection";
 import { InfoSection } from "./InfoSection";
-import { Products } from "./Products";
 import { ErrorBoundary } from "./ErrorBoundary";
 
 export {
@@ -22,8 +20,6 @@ export {
   Header,
   Footer,
   Modal,
-  ProductCard,
   CategorySection,
   InfoSection,
-  Products,
 };

@@ -13,8 +13,8 @@ import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import { toast } from "react-toastify";
 import { useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { getProductUrl, isClothingProduct } from "../utils/helpers.js";
-import { ProductCard } from "../components/index.js";
+import { getProductUrl, isClothingProduct } from "../features/products/utils/productHelpers.js";
+import { ProductCard } from "../features/products/components/ProductCard.jsx";
 
 export const WishList = () => {
   const containerRef = useRef(null);

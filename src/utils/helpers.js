@@ -33,13 +33,4 @@ export const calculateShippingFee = (totalAmount) => {
   return 0;
 };
 
-export const getProductUrl = (item) =>
-  `/product/${item.title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "")}/${item.id}`;
-
 export const getCartItemKey = (item) => `${item.id}-${item.size ?? "default"}`;
-
-export const isClothingProduct = (product) =>
-  product.category.includes("clothing");

@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getCartItemKey, isClothingProduct } from "../../utils/helpers.js";
-import { CLOTHING_SIZES } from "../../constants/productConstants.js";
+import { getCartItemKey } from "../../utils/helpers.js";
+import { isClothingProduct } from "../products/utils/productHelpers.js";
+import { CLOTHING_SIZES } from "../products/constants/productConstants.js";
 
 const defaultState = {
   products: [],

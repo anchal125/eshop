@@ -3,7 +3,7 @@ import { useLocalStorageSync } from "./hooks/useLocalStorageSync";
 import { SHIPPING_FORM_TEMPLATE } from "./constants";
 import { useState } from "react";
 import { Suspense, lazy } from "react";
-import { Error } from "./pages/Error";
+import { ErrorPage } from "./pages/ErrorPage";
 import {
   Loader,
   Modal,
@@ -106,7 +106,10 @@ function App() {
           <Suspense fallback={<Loader message="Loading page..." />}>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/shop" element={<Shop input={input} />} />
+              <Route
+                path="/shop"
+                element={<Shop input={input} onClearSearch={() => setInput("")} />}
+              />
               <Route
                 path="/cart"
                 element={<Cart shippingAddress={shippingAddress} />}
@@ -124,7 +127,7 @@ function App() {
               <Route path="/order" element={<OrderSummary />} />
               <Route path="/about" element={<About />} />
               <Route path="/product/:name/:id" element={<Product />} />
-              <Route path="/error" element={<Error />} />
+              <Route path="/error" element={<ErrorPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

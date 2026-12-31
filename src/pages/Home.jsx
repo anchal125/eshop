@@ -6,20 +6,15 @@ gsap.registerPlugin(SplitText, ScrollTrigger);
 
 import { HERO_IMAGES, CATEGORIES } from "../constants/index.js";
 import styles from "./Home.module.css";
-import { useGetProductsQuery } from "../services/productsApi.js";
+import { useGetProductsQuery } from "../features/products/productsApi.js";
 import { Link, Navigate } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { HiCursorClick } from "react-icons/hi";
 import { useGSAP } from "@gsap/react";
 import { useReducedMotion } from "../hooks/useReducedMotion.js";
 import { useTextAnimation } from "../hooks/useTextAnimation.js";
-import {
-  Footer,
-  Products,
-  InfoSection,
-  CategorySection,
-  ScrollText,
-} from "../components/index.js";
+import { Products } from "../features/products/components/Products.jsx";
+import { Footer, InfoSection, CategorySection, ScrollText } from "../components/index.js";
 
 const HeroPicture = ({ pictureRef, initialImage }) => (
   <picture ref={pictureRef} className={styles.picture}>

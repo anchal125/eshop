@@ -1,4 +1,4 @@
-import { getProductUrl } from "../utils/helpers";
+import { getProductUrl } from "../utils/productHelpers.js";
 import { Link } from "react-router-dom";
 import styles from "./ProductCard.module.css";
 
